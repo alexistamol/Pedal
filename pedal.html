@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PEDAL — Bicycle Rentals Davao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="p  reconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================
+   PEDAL — BICYCLE RENTALS
+   Aesthetic: Industrial editorial × earthy warmth
+   Palette: Chalk white, deep charcoal, moss green accent, rust orange
+============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a1a; --chalk:#f5f2ed; --paper:#ede9e2; --paper2:#e5e0d5;
+  --moss:#4a7c59; --moss-light:#6aad7e; --moss-glow:rgba(74,124,89,.12);
+  --rust:#c4522a; --rust-glow:rgba(196,82,42,.12);
+  --sand:#b8a98e; --muted:#7a7068; --border:#d4cfc6; --border2:#c8c2b8;
+  --white:#ffffff; --dark2:#2d2b27;
+  --r:6px; --rl:12px;
+  --font-h:'Anton',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--chalk);color:var(--ink);overflow-x:hidden;cursor:none}
+
+/* ── CUSTOM CURSOR ── */
+.cur{width:10px;height:10px;background:var(--moss);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s}
+.cur-ring{width:36px;height:36px;border:1.5px solid var(--moss);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .1s ease;opacity:.6}
+body:has(a:hover) .cur,body:has(button:hover) .cur{width:6px;height:6px;background:var(--rust)}
+body:has(a:hover) .cur-ring,body:has(button:hover) .cur-ring{width:48px;height:48px;border-color:var(--rust)}
+
+/* ── GRAIN TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9997;opacity:.4;mix-blend-mode:multiply
+}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:500;background:var(--ink);border-bottom:2px solid var(--moss)}
+.hdr-inner{max-width:1400px;margin:0 auto;padding:0 48px;height:64px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:baseline;gap:6px;text-decoration:none;flex-shrink:0}
+.logo-text{font-family:var(--font-h);font-size:2rem;color:var(--chalk);letter-spacing:3px}
+.logo-dot{width:10px;height:10px;background:var(--moss);border-radius:50%;margin-bottom:4px;flex-shrink:0}
+.logo-tag{font-family:var(--font-m);font-size:.5rem;color:var(--sand);letter-spacing:2px;text-transform:uppercase;align-self:center;margin-left:2px}
+nav{display:flex;gap:0;margin-left:auto}
+.nav-a{font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:8px 16px;transition:color .2s;cursor:none;border-left:1px solid rgba(255,255,255,.06)}
+.nav-a:hover{color:var(--chalk)}
+.btn-admin-hdr{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--moss-light);border:1px solid var(--moss);background:none;padding:8px 16px;cursor:none;transition:all .2s;margin-left:8px}
+.btn-admin-hdr:hover{background:var(--moss);color:var(--ink)}
+.btn-rent-hdr{font-family:var(--font-h);font-size:.9rem;letter-spacing:2px;background:var(--moss);color:var(--chalk);border:none;padding:10px 24px;cursor:none;transition:background .2s,transform .15s;white-space:nowrap}
+.btn-rent-hdr:hover{background:var(--moss-light);transform:translateY(-1px)}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:6px;margin-left:auto}
+.ham span{display:block;width:22px;height:1.5px;background:var(--chalk);transition:all .3s}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob-nav{display:none;background:var(--ink);border-top:1px solid rgba(255,255,255,.06)}
+.mob-nav.open{display:flex;flex-direction:column}
+.mob-nav-a{font-family:var(--font-m);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:16px 48px;border-bottom:1px solid rgba(255,255,255,.04);cursor:none;transition:color .2s}
+.mob-nav-a:hover{color:var(--moss-light)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--ink)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:120px 64px 80px 80px;position:relative;z-index:2}
+.hero-eyebrow{font-family:var(--font-m);font-size:.6rem;letter-spacing:4px;color:var(--moss-light);text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--moss)}
+.hero-h1{font-family:var(--font-h);font-size:clamp(5rem,9vw,9rem);line-height:.88;letter-spacing:2px;color:var(--chalk);margin-bottom:8px}
+.hero-h1 .accent{color:var(--moss-light);display:block}
+.hero-h1 .outline{-webkit-text-stroke:1.5px var(--sand);color:transparent;display:block}
+.hero-sub{font-size:1rem;color:var(--sand);line-height:1.7;margin-top:28px;margin-bottom:40px;max-width:380px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-prim{font-family:var(--font-h);font-size:.95rem;letter-spacing:2px;background:var(--moss);color:var(--chalk);border:none;padding:14px 32px;cursor:none;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.btn-prim:hover{background:var(--moss-light);transform:translateY(-2px)}
+.btn-sec{font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);border:1px solid rgba(255,255,255,.2);background:none;padding:14px 28px;cursor:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-sec:hover{border-color:var(--moss);color:var(--chalk)}
+.hero-stats{display:flex;gap:0;margin-top:52px;border-top:1px solid rgba(255,255,255,.08);padding-top:36px}
+.hstat{flex:1;padding-right:28px}
+.hstat+.hstat{border-left:1px solid rgba(255,255,255,.08);padding-left:28px;padding-right:0}
+.hstat-n{font-family:var(--font-h);font-size:2.4rem;color:var(--moss-light)}
+.hstat-l{font-family:var(--font-m);font-size:.55rem;letter-spacing:2px;color:var(--sand);text-transform:uppercase;margin-top:4px}
+.hero-right{position:relative;overflow:hidden;background:var(--dark2)}
+.hero-right-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hero-bike-svg{width:80%;max-width:600px;opacity:.85;animation:bikeFloat 6s ease-in-out infinite}
+@keyframes bikeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(74,124,89,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,124,89,.06) 1px,transparent 1px);background-size:48px 48px}
+.hero-circle{position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(74,124,89,.08);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-circle2{width:700px;height:700px;border:1px solid rgba(74,124,89,.04)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
+.hero-scroll span{font-family:var(--font-m);font-size:.5rem;letter-spacing:4px;color:var(--sand);text-transform:uppercase}
+.scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--moss),transparent);animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{0%,100%{opacity:.3;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+
+/* ── MARQUEE STRIP ── */
+.marquee-strip{background:var(--moss);padding:12px 0;overflow:hidden;position:relative}
+.marquee-inner{display:flex;gap:0;white-space:nowrap;animation:marqueeRun 28s linear infinite}
+.marquee-item{font-family:var(--font-h);font-size:1.1rem;letter-spacing:3px;color:var(--chalk);padding:0 32px;opacity:.8}
+.marquee-sep{color:var(--moss-light);padding:0 8px}
+@keyframes marqueeRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ── */
+.sec-wrap{max-width:1400px;margin:0 auto;padding:0 48px}
+.sec-label{font-family:var(--font-m);font-size:.58rem;letter-spacing:4px;color:var(--moss);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:24px;height:1px;background:var(--moss)}
+.sec-title{font-family:var(--font-h);font-size:clamp(2.8rem,5vw,4.8rem);letter-spacing:1px;color:var(--ink);line-height:.9;margin-bottom:16px}
+.sec-sub{font-size:.95rem;color:var(--muted);line-height:1.7;max-width:460px}
+
+/* ── FLEET SECTION ── */
+.fleet-sec{padding:100px 0;background:var(--chalk)}
+.fleet-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:28px}
+.fleet-filters{display:flex;gap:6px;flex-wrap:wrap}
+.flt-btn{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;background:none;border:1px solid var(--border2);color:var(--muted);padding:8px 18px;cursor:none;transition:all .2s}
+.flt-btn:hover{border-color:var(--moss);color:var(--moss)}
+.flt-btn.active{background:var(--ink);border-color:var(--ink);color:var(--chalk)}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px}
+.bike-card{background:var(--paper);border:none;cursor:none;overflow:hidden;position:relative;transition:transform .3s cubic-bezier(.34,1.2,.64,1);animation:cardAppear .4s ease both}
+@keyframes cardAppear{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.bike-card:hover{transform:translateY(-4px);z-index:2}
+.card-vis{position:relative;height:220px;background:var(--paper2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-vis-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10rem;opacity:.05;pointer-events:none;user-select:none}
+.card-hover-cta{position:absolute;inset:0;background:rgba(26,26,26,.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;backdrop-filter:blur(2px)}
+.bike-card:hover .card-hover-cta{opacity:1}
+.card-hover-cta span{font-family:var(--font-h);font-size:1.1rem;letter-spacing:3px;color:var(--chalk);border:1.5px solid var(--chalk);padding:10px 22px}
+.bike-svg-wrap{position:relative;z-index:2;width:75%;max-height:160px;display:flex;align-items:center;justify-content:center;transition:transform .4s}
+.bike-card:hover .bike-svg-wrap{transform:scale(1.06)}
+.card-tag{position:absolute;top:14px;left:14px;font-family:var(--font-m);font-size:.52rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;z-index:3}
+.tag-mountain{background:var(--moss);color:var(--chalk)}
+.tag-road{background:var(--ink);color:var(--chalk)}
+.tag-hybrid{background:var(--rust);color:var(--chalk)}
+.tag-electric{background:#2563eb;color:#fff}
+.tag-city{background:var(--sand);color:var(--ink)}
+.card-avail{position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;z-index:3}
+.card-avail.yes{background:var(--moss-light);box-shadow:0 0 0 3px rgba(106,173,126,.25)}
+.card-avail.no{background:var(--rust);box-shadow:0 0 0 3px rgba(196,82,42,.25)}
+.card-body{padding:20px 22px 22px}
+.card-name{font-family:var(--font-h);font-size:1.5rem;letter-spacing:1px;color:var(--ink);margin-bottom:2px}
+.card-brand{font-family:var(--font-m);font-size:.58rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.card-spec-row{display:flex;gap:16px;margin-bottom:10px}
+.cspec{font-family:var(--font-m);font-size:.58rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.card-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:14px}
+.card-price{font-family:var(--font-h);font-size:1.6rem;color:var(--moss)}
+.card-price sub{font-size:.55rem;font-family:var(--font-m);color:var(--muted);letter-spacing:1px}
+.card-btns{display:flex;gap:6px}
+.cbtn{font-family:var(--font-m);font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;padding:7px 14px;cursor:none;transition:all .2s;border:1px solid var(--border2);color:var(--muted);background:none}
+.cbtn:hover,.cbtn.primary{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.cbtn.primary:hover{background:var(--moss);border-color:var(--moss)}
+
+/* ── HOW IT WORKS ── */
+.how-sec{padding:100px 0;background:var(--ink);position:relative;overflow:hidden}
+.how-sec::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(74,124,89,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(74,124,89,.04) 1px,transparent 1px);background-size:60px 60px}
+.how-sec .sec-title{color:var(--chalk)}
+.how-sec .sec-label{color:var(--moss-light)}
+.how-sec .sec-label::before{background:var(--moss-light)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:60px;background:rgba(255,255,255,.06)}
+.how-step{padding:40px 32px;background:var(--ink);position:relative;overflow:hidden;transition:background .3s}
+.how-step:hover{background:var(--dark2)}
+.how-num{font-family:var(--font-h);font-size:5rem;color:rgba(74,124,89,.1);position:absolute;top:-12px;right:24px;line-height:1;pointer-events:none;transition:color .3s}
+.how-step:hover .how-num{color:rgba(74,124,89,.18)}
+.how-icon{width:52px;height:52px;border:1px solid rgba(74,124,89,.3);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:border-color .3s,background .3s}
+.how-step:hover .how-icon{border-color:var(--moss);background:var(--moss-glow)}
+.how-icon svg{color:var(--moss-light);width:22px;height:22px}
+.how-step h3{font-family:var(--font-b);font-size:1rem;font-weight:700;color:var(--chalk);margin-bottom:8px;letter-spacing:.3px}
+.how-step p{font-size:.84rem;color:var(--sand);line-height:1.65}
+
+/* ── BOOKING FORM ── */
+.book-sec{padding:100px 0;background:var(--paper)}
+.book-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.book-left .sec-title{line-height:.9;margin-bottom:18px}
+.price-card{background:var(--ink);padding:28px;margin-top:28px}
+.price-card-label{font-family:var(--font-m);font-size:.55rem;letter-spacing:3px;color:var(--moss-light);text-transform:uppercase;margin-bottom:18px}
+.price-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--sand);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.price-row span:last-child{font-family:var(--font-m);font-size:.8rem;color:var(--chalk)}
+.price-total-row{display:flex;justify-content:space-between;padding-top:14px;margin-top:4px}
+.price-total-row span:first-child{font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand)}
+.price-total-row span:last-child{font-family:var(--font-h);font-size:1.8rem;color:var(--moss-light)}
+.dur-badge{display:flex;align-items:center;gap:10px;background:var(--moss-glow);border:1px solid rgba(74,124,89,.25);padding:12px 16px;margin-top:18px;font-family:var(--font-m);font-size:.75rem;color:var(--moss)}
+.form-card{background:var(--chalk);border:1px solid var(--border);padding:40px;position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--moss),var(--moss-light),var(--moss));background-size:200%;animation:gline 3s linear infinite}
+@keyframes gline{0%{background-position:0%}100%{background-position:200%}}
+.fstep{display:none}
+.fstep.active{display:block;animation:sIn .25s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.step-prog{display:flex;align-items:center;gap:8px;margin-bottom:28px}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.65rem;font-weight:700;border:1.5px solid var(--border2);color:var(--muted);transition:all .2s;flex-shrink:0}
+.sp-dot.active{background:var(--moss);border-color:var(--moss);color:var(--chalk)}
+.sp-dot.done{background:var(--ink);border-color:var(--ink);color:var(--chalk)}
+.sp-line{flex:1;height:1px;background:var(--border);transition:background .3s}
+.sp-line.active{background:var(--moss)}
+.fstep-title{font-family:var(--font-h);font-size:1.6rem;letter-spacing:1px;color:var(--ink);margin-bottom:22px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgroup{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fgroup label{font-family:var(--font-m);font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.fgroup input,.fgroup select,.fgroup textarea{font-family:var(--font-b);font-size:.95rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--border);padding:11px 14px;outline:none;transition:border-color .2s,background .2s;width:100%;-webkit-appearance:none}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--moss);background:var(--chalk)}
+.fgroup input.valid{border-color:var(--moss)}
+.fgroup input.invalid{border-color:var(--rust)}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--sand)}
+.ferr{font-family:var(--font-m);font-size:.6rem;color:var(--rust);min-height:14px}
+.iw{position:relative;display:flex;align-items:center}
+.iw input{flex:1;padding-right:32px!important}
+.vs{position:absolute;right:10px;font-size:.9rem}
+.vs.ok{color:var(--moss)}
+.vs.err{color:var(--rust)}
+.pfx-wrap{display:flex;border:1.5px solid var(--border);transition:border-color .2s}
+.pfx-wrap:focus-within{border-color:var(--moss)}
+.pfx{background:var(--border);color:var(--muted);padding:11px 12px;font-family:var(--font-m);font-size:.75rem;flex-shrink:0}
+.pfx-wrap input{border:none!important;background:var(--paper)!important;flex:1}
+.pfx-wrap input:focus{background:var(--chalk)!important}
+.sel-wrap{position:relative}
+.sel-wrap select{padding-right:36px}
+.sel-arr{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);width:14px;height:14px}
+input[type=datetime-local]::-webkit-calendar-picker-indicator{filter:opacity(.4);cursor:pointer}
+.min-warn{display:flex;align-items:center;gap:8px;background:rgba(196,82,42,.07);border:1px solid rgba(196,82,42,.2);padding:9px 12px;font-family:var(--font-m);font-size:.62rem;color:var(--rust);margin-bottom:12px}
+.dur-disp{display:flex;align-items:center;gap:8px;background:var(--moss-glow);border:1px solid rgba(74,124,89,.2);padding:9px 12px;font-family:var(--font-m);font-size:.72rem;color:var(--moss);margin-bottom:12px}
+.ac-list{position:relative;z-index:50;background:var(--chalk);border:1px solid var(--border2);display:none;max-height:200px;overflow-y:auto}
+.ac-list.open{display:block}
+.ac-item{padding:10px 14px;font-size:.88rem;color:var(--ink);cursor:none;transition:background .15s;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.ac-item:hover{background:var(--paper)}
+.ac-item svg{color:var(--moss);flex-shrink:0}
+.fbtn-row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.btn-next,.btn-submit{flex:1;font-family:var(--font-h);font-size:1rem;letter-spacing:2px;background:var(--moss);color:var(--chalk);border:none;padding:14px 24px;cursor:none;transition:background .2s,transform .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-next:hover,.btn-submit:hover{background:var(--moss-light);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.5;pointer-events:none}
+.btn-back{font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border2);background:none;padding:14px 16px;cursor:none;transition:all .2s}
+.btn-back:hover{border-color:var(--ink);color:var(--ink)}
+.summary-card{background:var(--paper);border:1px solid var(--border);padding:18px;margin-bottom:18px}
+.sum-ttl{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--moss);margin-bottom:12px}
+.sum-row{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border)}
+.sum-row span:last-child{color:var(--ink);font-weight:500}
+.sum-total{display:flex;justify-content:space-between;padding-top:12px}
+.sum-total span:first-child{font-family:var(--font-m);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sum-total span:last-child{font-family:var(--font-h);font-size:1.4rem;color:var(--moss)}
+
+/* ── MAP PANEL ── */
+.map-panel{background:var(--paper);border:1px solid var(--border);margin-top:20px;overflow:hidden}
+.mp-hdr{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--border);font-family:var(--font-m);font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.map-box{height:220px;position:relative;background:var(--paper2)}
+.map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:.82rem}
+.map-ph svg{opacity:.4}
+.route-info{display:flex;gap:20px;padding:10px 14px}
+.ri-item{display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.62rem;color:var(--moss)}
+
+/* ── TRACKER ── */
+.track-sec{padding:100px 0;background:var(--chalk);border-top:1px solid var(--border)}
+.track-layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start;margin-top:52px}
+.track-sidebar{display:flex;flex-direction:column;gap:16px}
+.track-box{background:var(--paper);border:1px solid var(--border);padding:22px}
+.track-box label{font-family:var(--font-m);font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.track-input-row{display:flex;gap:8px}
+.track-input-row input{flex:1;font-family:var(--font-m);font-size:.8rem;color:var(--ink);background:var(--chalk);border:1.5px solid var(--border);padding:10px 12px;outline:none;transition:border-color .2s;letter-spacing:1px}
+.track-input-row input:focus{border-color:var(--moss)}
+.btn-track{font-family:var(--font-h);font-size:.85rem;letter-spacing:2px;color:var(--chalk);background:var(--moss);border:none;padding:10px 18px;cursor:none;transition:background .2s;white-space:nowrap}
+.btn-track:hover{background:var(--moss-light)}
+.demo-pills{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dpill{font-family:var(--font-m);font-size:.55rem;letter-spacing:1px;background:none;border:1px solid var(--border2);color:var(--moss);padding:4px 9px;cursor:none;transition:all .15s}
+.dpill:hover{background:var(--moss);color:var(--chalk);border-color:var(--moss)}
+.rip{background:var(--paper);border:1px solid var(--border);padding:18px}
+.rip-live{display:flex;align-items:center;gap:7px;font-family:var(--font-m);font-size:.6rem;letter-spacing:3px;color:var(--moss);text-transform:uppercase;margin-bottom:12px}
+.rip-ld{width:7px;height:7px;border-radius:50%;background:var(--moss);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.rip-row{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border)}
+.rip-row span:last-child{color:var(--ink);font-weight:500;text-align:right;font-family:var(--font-m);font-size:.75rem}
+.rip-row.hi span:last-child{color:var(--moss);font-size:.82rem}
+.rip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btn-stop{font-family:var(--font-m);font-size:.6rem;letter-spacing:1px;background:none;border:1px solid var(--border2);color:var(--muted);padding:5px 10px;cursor:none;transition:all .2s}
+.btn-stop:hover{border-color:var(--rust);color:var(--rust)}
+.sim-note{background:var(--paper);border:1px solid var(--border);padding:12px 14px;display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--muted);line-height:1.5}
+.sim-note svg{flex-shrink:0;color:var(--moss);margin-top:1px}
+.track-map-wrap{border:1px solid var(--border);overflow:hidden;position:relative}
+.track-map{width:100%;height:460px;background:var(--paper2);position:relative}
+.track-map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);font-size:.85rem;text-align:center}
+.tp-pulse{width:56px;height:56px;border:1.5px solid rgba(74,124,89,.25);border-radius:50%;animation:tpulse 2.5s ease-in-out infinite}
+@keyframes tpulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.4);opacity:.15}}
+.tleg{position:absolute;bottom:12px;left:12px;background:rgba(245,242,237,.9);border:1px solid var(--border);padding:9px 12px;display:flex;gap:12px;backdrop-filter:blur(6px)}
+.tleg-item{display:flex;align-items:center;gap:5px;font-family:var(--font-m);font-size:.58rem;color:var(--ink)}
+.tld{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tld-g{background:var(--moss)}
+.tld-o{background:var(--rust)}
+.tld-b{background:#3b82f6}
+
+/* ── CONTACT ── */
+.contact-sec{padding:80px 0;background:var(--paper);border-top:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px}
+.ccard{background:var(--chalk);padding:32px;display:flex;flex-direction:column;gap:12px;transition:background .2s}
+.ccard:hover{background:var(--paper2)}
+.cc-icon{width:44px;height:44px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center}
+.cc-icon svg{color:var(--moss);width:18px;height:18px}
+.ccard h3{font-family:var(--font-h);font-size:1.2rem;letter-spacing:1px;color:var(--ink)}
+.ccard p{font-size:.88rem;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:28px 48px;border-top:2px solid var(--moss)}
+.footer-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-copy{font-family:var(--font-m);font-size:.6rem;letter-spacing:1px;color:var(--sand);text-transform:uppercase}
+
+/* ── SUCCESS MODAL ── */
+.modal-ov{position:fixed;inset:0;background:rgba(26,26,26,.88);display:flex;align-items:center;justify-content:center;z-index:3000;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);padding:20px}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--chalk);max-width:480px;width:100%;padding:0;overflow:hidden;transform:scale(.9) translateY(16px);transition:transform .35s cubic-bezier(.34,1.2,.64,1)}
+.modal-ov.open .modal-box{transform:scale(1) translateY(0)}
+.modal-top{background:var(--moss);padding:32px;display:flex;align-items:center;gap:18px}
+.modal-icon{width:60px;height:60px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff}
+.modal-top h2{font-family:var(--font-h);font-size:1.8rem;letter-spacing:2px;color:var(--chalk)}
+.modal-top p{font-size:.84rem;color:rgba(245,242,237,.7);margin-top:3px}
+.modal-body{padding:28px}
+.modal-ref{font-family:var(--font-m);font-size:1rem;color:var(--moss);font-weight:700;letter-spacing:3px;background:var(--moss-glow);border:1px solid rgba(74,124,89,.25);padding:12px;margin-bottom:16px;text-align:center}
+.modal-dets{background:var(--paper);padding:14px 16px;margin-bottom:22px;font-size:.84rem;color:var(--muted);line-height:2}
+.modal-dets strong{color:var(--ink)}
+.modal-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════
+   BIKE DETAIL MODAL
+═══════════════════════════════════════ */
+.bike-ov{position:fixed;inset:0;background:rgba(26,26,26,.92);display:flex;align-items:center;justify-content:center;z-index:4000;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(12px);padding:20px;overflow-y:auto}
+.bike-ov.open{opacity:1;pointer-events:all}
+.bike-det{background:var(--chalk);max-width:960px;width:100%;overflow:hidden;transform:translateY(24px) scale(.96);transition:transform .4s cubic-bezier(.34,1.2,.64,1);position:relative}
+.bike-ov.open .bike-det{transform:translateY(0) scale(1)}
+.bike-det-close{position:absolute;top:0;right:0;width:48px;height:48px;background:var(--ink);border:none;cursor:none;display:flex;align-items:center;justify-content:center;color:var(--chalk);transition:background .2s;z-index:10}
+.bike-det-close:hover{background:var(--rust)}
+/* Gallery */
+.bike-gallery{position:relative;height:380px;background:var(--paper2);overflow:hidden}
+.gallery-main{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.gallery-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s,transform .4s;transform:scale(.97)}
+.gallery-slide.active{opacity:1;transform:scale(1)}
+.gallery-slide-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18rem;opacity:.04;pointer-events:none;user-select:none}
+.gallery-slide svg,.gallery-slide img{position:relative;z-index:2;max-height:85%;width:auto;max-width:90%;filter:drop-shadow(0 8px 32px rgba(0,0,0,.12))}
+.gallery-thumbs{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.gthumb{width:48px;height:36px;border:2px solid transparent;overflow:hidden;cursor:none;transition:border-color .2s;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:1.2rem;opacity:.6;transition:all .2s}
+.gthumb.active{border-color:var(--moss);opacity:1}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;background:var(--ink);border:none;color:var(--chalk);cursor:none;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:5}
+.gallery-nav:hover{background:var(--moss)}
+.gallery-nav.prev{left:14px}
+.gallery-nav.next{right:14px}
+/* Detail body */
+.bike-det-body{padding:36px}
+.bike-det-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;gap:20px;flex-wrap:wrap}
+.bike-det-titles{}
+.bike-det-name{font-family:var(--font-h);font-size:3rem;letter-spacing:1px;color:var(--ink);line-height:.9;margin-bottom:6px}
+.bike-det-brand{font-family:var(--font-m);font-size:.6rem;letter-spacing:3px;color:var(--moss);text-transform:uppercase}
+.bike-det-prices{text-align:right;flex-shrink:0}
+.bike-det-price-hr{font-family:var(--font-h);font-size:2rem;color:var(--moss)}
+.bike-det-price-day{font-family:var(--font-m);font-size:.7rem;color:var(--muted);margin-top:4px}
+.avail-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.58rem;letter-spacing:2px;padding:5px 10px;margin-bottom:18px;text-transform:uppercase}
+.ap-yes{background:rgba(74,124,89,.1);color:var(--moss);border:1px solid rgba(74,124,89,.25)}
+.ap-no{background:rgba(196,82,42,.1);color:var(--rust);border:1px solid rgba(196,82,42,.25)}
+.bike-det-desc{font-size:.95rem;color:var(--muted);line-height:1.75;margin-bottom:28px;padding:16px;background:var(--paper);border-left:3px solid var(--moss)}
+.specs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:28px}
+.spec-box{background:var(--chalk);padding:16px;text-align:center;transition:background .2s}
+.spec-box:hover{background:var(--paper)}
+.sb-icon{font-size:1.5rem;margin-bottom:6px}
+.sb-lbl{font-family:var(--font-m);font-size:.5rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.sb-val{font-family:var(--font-m);font-size:.82rem;font-weight:700;color:var(--ink)}
+.feat-section{margin-bottom:28px}
+.feat-title{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.feat-list{display:flex;flex-wrap:wrap;gap:7px}
+.feat-tag{font-family:var(--font-m);font-size:.6rem;letter-spacing:1px;background:var(--paper);border:1px solid var(--border2);color:var(--ink);padding:5px 12px}
+.bike-det-acts{display:flex;gap:12px}
+
+/* ═══════════════════════════════════════
+   ADMIN LOGIN
+═══════════════════════════════════════ */
+#adminLogin{display:none;position:fixed;inset:0;background:var(--ink);z-index:6000;align-items:center;justify-content:center}
+#adminLogin.vis{display:flex}
+.login-wrap{width:100%;max-width:400px;padding:20px}
+.login-card{background:var(--dark2);border:1px solid rgba(74,124,89,.2);padding:0;overflow:hidden}
+.login-top{background:var(--moss);padding:36px;text-align:center}
+.login-logo{font-family:var(--font-h);font-size:2.8rem;letter-spacing:4px;color:var(--chalk)}
+.login-top p{font-family:var(--font-m);font-size:.55rem;letter-spacing:3px;color:rgba(245,242,237,.6);margin-top:6px;text-transform:uppercase}
+.login-body{padding:36px}
+.login-err{background:rgba(196,82,42,.1);border:1px solid rgba(196,82,42,.3);color:var(--rust);font-family:var(--font-m);font-size:.7rem;letter-spacing:1px;padding:10px 14px;margin-bottom:18px;display:none;text-align:center}
+.login-err.show{display:block}
+.login-body .fgroup label{color:var(--sand)}
+.login-body .fgroup input{background:var(--ink);border-color:rgba(255,255,255,.1);color:var(--chalk)}
+.login-body .fgroup input:focus{border-color:var(--moss);background:rgba(74,124,89,.05)}
+.login-body .fgroup input::placeholder{color:var(--muted)}
+.login-demo{text-align:center;font-family:var(--font-m);font-size:.58rem;color:var(--sand);margin-top:14px;letter-spacing:.5px}
+.login-demo code{color:var(--moss-light)}
+.btn-login{width:100%;font-family:var(--font-h);font-size:1rem;letter-spacing:3px;background:var(--moss);color:var(--chalk);border:none;padding:14px;cursor:none;transition:background .2s;margin-top:6px}
+.btn-login:hover{background:var(--moss-light)}
+.btn-back-login{width:100%;font-family:var(--font-m);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);border:1px solid rgba(255,255,255,.12);background:none;padding:12px;cursor:none;transition:all .2s;margin-top:10px}
+.btn-back-login:hover{border-color:var(--moss);color:var(--chalk)}
+
+/* ═══════════════════════════════════════
+   ADMIN DASHBOARD
+═══════════════════════════════════════ */
+#adminDash{display:none;position:fixed;inset:0;z-index:5999;background:var(--ink);flex-direction:row;overflow:hidden}
+#adminDash.vis{display:flex}
+/* Sidebar */
+.adm-sidebar{width:250px;flex-shrink:0;background:#111;border-right:1px solid rgba(74,124,89,.15);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.adm-sb-logo{padding:24px;border-bottom:1px solid rgba(255,255,255,.05)}
+.adm-sb-logo .logo-text{font-size:1.8rem}
+.adm-sb-logo p{font-family:var(--font-m);font-size:.5rem;letter-spacing:3px;color:var(--sand);text-transform:uppercase;margin-top:3px}
+.adm-nav{padding:16px 0;flex:1}
+.adm-nav-item{display:flex;align-items:center;gap:10px;padding:12px 24px;font-family:var(--font-m);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sand);cursor:none;transition:all .2s;border-left:2px solid transparent;position:relative}
+.adm-nav-item:hover{color:var(--chalk);background:rgba(74,124,89,.05)}
+.adm-nav-item.active{color:var(--moss-light);background:rgba(74,124,89,.08);border-left-color:var(--moss)}
+.adm-nav-item svg{width:15px;height:15px;flex-shrink:0}
+.adm-nav-badge{font-size:.5rem;background:var(--rust);color:#fff;padding:2px 5px;border-radius:2px;margin-left:auto}
+.adm-sb-footer{padding:18px 24px;border-top:1px solid rgba(255,255,255,.05)}
+.adm-logout{width:100%;display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sand);background:none;border:1px solid rgba(255,255,255,.08);padding:10px 14px;cursor:none;transition:all .2s}
+.adm-logout:hover{border-color:var(--rust);color:var(--rust)}
+/* Main area */
+.adm-main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.adm-topbar{height:60px;background:#111;border-bottom:1px solid rgba(74,124,89,.15);display:flex;align-items:center;justify-content:space-between;padding:0 32px;flex-shrink:0;position:sticky;top:0;z-index:10}
+.adm-page-title{font-family:var(--font-h);font-size:1.4rem;letter-spacing:2px;color:var(--chalk)}
+.adm-topbar-right{display:flex;align-items:center;gap:14px}
+.adm-live-pill{font-family:var(--font-m);font-size:.55rem;letter-spacing:2px;background:rgba(74,124,89,.12);color:var(--moss-light);border:1px solid rgba(74,124,89,.3);padding:5px 10px;display:flex;align-items:center;gap:5px}
+.adm-time{font-family:var(--font-m);font-size:.62rem;color:var(--sand)}
+.adm-content{padding:28px 32px;flex:1}
+.adm-panel{display:none}
+.adm-panel.active{display:block}
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);margin-bottom:28px}
+.kpi{background:var(--dark2);padding:24px 22px;position:relative;overflow:hidden;transition:background .2s}
+.kpi:hover{background:#242220}
+.kpi-accent{position:absolute;top:0;left:0;right:0;height:2px}
+.kpi-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid}
+.kpi-icon svg{width:16px;height:16px}
+.kpi-icon.moss{border-color:rgba(74,124,89,.3);color:var(--moss-light)}
+.kpi-icon.rust{border-color:rgba(196,82,42,.3);color:var(--rust)}
+.kpi-icon.blue{border-color:rgba(59,130,246,.3);color:#60a5fa}
+.kpi-icon.gold{border-color:rgba(234,179,8,.3);color:#fbbf24}
+.kpi-num{font-family:var(--font-h);font-size:2.2rem;color:var(--chalk);letter-spacing:1px}
+.kpi-lbl{font-family:var(--font-m);font-size:.55rem;letter-spacing:2px;color:var(--sand);text-transform:uppercase;margin-top:5px}
+.kpi-trend{font-family:var(--font-m);font-size:.6rem;margin-top:7px}
+.kpi-trend.up{color:var(--moss-light)}
+.kpi-trend.dn{color:var(--rust)}
+/* Charts row */
+.chart-row{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);margin-bottom:28px}
+.chart-card{background:var(--dark2);padding:24px}
+.chart-head{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.chart-head span{color:var(--moss-light)}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:130px;padding-bottom:24px;position:relative}
+.bar-chart::before{content:'';position:absolute;bottom:24px;left:0;right:0;height:1px;background:rgba(255,255,255,.04)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.bar-fill{width:100%;background:linear-gradient(to top,var(--moss),rgba(74,124,89,.5));border-radius:2px 2px 0 0;min-height:4px;transition:opacity .2s;cursor:none}
+.bar-fill:hover{opacity:.8}
+.bar-fill.hi{background:linear-gradient(to top,var(--moss-light),var(--moss))}
+.bar-lbl{position:absolute;bottom:-20px;font-family:var(--font-m);font-size:.5rem;color:var(--sand);white-space:nowrap}
+.bar-val-lbl{position:absolute;top:-18px;font-family:var(--font-m);font-size:.52rem;color:var(--moss-light)}
+/* Donut */
+.donut-wrap{display:flex;align-items:center;gap:24px}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.dl-item{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.62rem;color:var(--sand)}
+.dl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+/* Section title */
+.adm-sec-title{font-family:var(--font-h);font-size:1.4rem;letter-spacing:2px;color:var(--chalk);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.adm-sec-title span{font-family:var(--font-m);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--moss);font-weight:400;margin-left:4px}
+/* Table */
+.tbl-wrap{background:var(--dark2);border:1px solid rgba(255,255,255,.05);overflow:hidden;margin-bottom:28px}
+.adm-tbl{width:100%;border-collapse:collapse}
+.adm-tbl th{font-family:var(--font-m);font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);padding:12px 16px;text-align:left;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05)}
+.adm-tbl td{padding:13px 16px;font-size:.85rem;color:rgba(229,224,213,.7);border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+.adm-tbl tr:last-child td{border-bottom:none}
+.adm-tbl tr:hover td{background:rgba(74,124,89,.04)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-m);font-size:.5rem;letter-spacing:1.5px;padding:3px 8px;font-weight:700}
+.pill-active{background:rgba(74,124,89,.12);color:var(--moss-light);border:1px solid rgba(74,124,89,.25)}
+.pill-pending{background:rgba(234,179,8,.1);color:#fbbf24;border:1px solid rgba(234,179,8,.25)}
+.pill-done{background:rgba(100,100,100,.15);color:var(--sand);border:1px solid rgba(255,255,255,.08)}
+.pill-overdue{background:rgba(196,82,42,.12);color:var(--rust);border:1px solid rgba(196,82,42,.25)}
+.pill-dot{width:5px;height:5px;border-radius:50%;animation:blink 1.5s infinite}
+.tact{font-family:var(--font-m);font-size:.55rem;letter-spacing:1px;text-transform:uppercase;background:none;border:1px solid rgba(255,255,255,.08);color:var(--sand);padding:4px 10px;cursor:none;transition:all .2s}
+.tact:hover{border-color:var(--moss);color:var(--moss-light)}
+.tact.danger:hover{border-color:var(--rust);color:var(--rust)}
+/* Fleet admin cards */
+.adm-fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05)}
+.afc{background:var(--dark2);overflow:hidden;transition:background .2s}
+.afc:hover{background:#242220}
+.afc-top{height:130px;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;border-bottom:1px solid rgba(255,255,255,.04)}
+.afc-pill{position:absolute;top:8px;right:8px}
+.afc-body{padding:14px 16px}
+.afc-name{font-family:var(--font-h);font-size:1.1rem;letter-spacing:1px;color:var(--chalk);margin-bottom:2px}
+.afc-brand{font-family:var(--font-m);font-size:.52rem;letter-spacing:1.5px;color:var(--sand);text-transform:uppercase;margin-bottom:8px}
+.afc-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--sand);padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.afc-row span:last-child{font-family:var(--font-m);font-size:.7rem;color:var(--chalk)}
+/* Revenue numbers big */
+.rev-num{font-family:var(--font-h);font-size:3.5rem;color:var(--moss-light);letter-spacing:2px;line-height:1}
+.rev-label{font-family:var(--font-m);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--sand);margin-top:6px}
+.rev-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);margin-bottom:28px}
+.rev-card{background:var(--dark2);padding:24px}
+/* Activity feed */
+.activity-feed{background:var(--dark2);border:1px solid rgba(255,255,255,.05);padding:22px;margin-bottom:28px}
+.af-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.af-item:last-child{border-bottom:none}
+.af-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.af-content{flex:1}
+.af-text{font-size:.84rem;color:rgba(229,224,213,.7)}
+.af-time{font-family:var(--font-m);font-size:.58rem;color:var(--sand);margin-top:3px}
+/* Progress bars */
+.prog-item{margin-bottom:14px}
+.prog-head{display:flex;justify-content:space-between;margin-bottom:5px;font-family:var(--font-m);font-size:.6rem;color:var(--sand)}
+.prog-head span:last-child{color:var(--moss-light)}
+.prog-bar{height:4px;background:rgba(255,255,255,.07);overflow:hidden;border-radius:2px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--moss),var(--moss-light));transition:width .8s cubic-bezier(.4,0,.2,1)}
+/* Scrollbar */
+.adm-main::-webkit-scrollbar{width:4px}
+.adm-main::-webkit-scrollbar-track{background:var(--ink)}
+.adm-main::-webkit-scrollbar-thumb{background:rgba(74,124,89,.3)}
+.adm-main::-webkit-scrollbar-thumb:hover{background:var(--moss)}
+/* Alert strip */
+.alert-strip{background:rgba(196,82,42,.12);border:1px solid rgba(196,82,42,.2);padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:.65rem;color:var(--rust)}
+.alert-strip svg{flex-shrink:0}
+
+/* SCROLLBAR GLOBAL */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--border2)}
+::-webkit-scrollbar-thumb:hover{background:var(--moss)}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .book-inner{grid-template-columns:1fr;gap:44px}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .chart-row{grid-template-columns:1fr}
+  .adm-sidebar{width:210px}
+}
+@media(max-width:900px){
+  nav,.btn-admin-hdr,.btn-rent-hdr{display:none}
+  .ham{display:flex}
+  .hdr-inner{padding:0 24px}
+  .hero-left{padding:100px 32px 60px}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .track-layout{grid-template-columns:1fr}
+  .specs-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .adm-sidebar{display:none}
+  .rev-row{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .sec-wrap{padding:0 24px}
+  .fleet-sec,.how-sec,.book-sec,.track-sec,.contact-sec{padding:70px 0}
+  .frow{grid-template-columns:1fr}
+  .form-card{padding:24px 18px}
+  .bike-det-body{padding:24px}
+  .bike-gallery{height:260px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .how-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:3.8rem}
+  .specs-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .fleet-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:1fr}
+  .specs-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ═══════════════════════════════
+     ADMIN LOGIN
+═══════════════════════════════ -->
+<div id="adminLogin">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-logo">PEDAL</div>
+        <p>Admin Access Portal</p>
+      </div>
+      <div class="login-body">
+        <div class="login-err" id="loginErr">Incorrect credentials. Please try again.</div>
+        <div class="fgroup">
+          <label>Username</label>
+          <input type="text" id="adminUser" placeholder="admin"/>
+        </div>
+        <div class="fgroup">
+          <label>Password</label>
+          <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <button class="btn-login" onclick="doLogin()">ENTER DASHBOARD</button>
+        <button class="btn-back-login" onclick="hideLogin()">← BACK TO SITE</button>
+        <p class="login-demo">Demo — user: <code>admin</code> / pass: <code>pedal2025</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     ADMIN DASHBOARD
+═══════════════════════════════ -->
+<div id="adminDash">
+  <!-- Sidebar -->
+  <aside class="adm-sidebar">
+    <div class="adm-sb-logo">
+      <a href="#" class="logo" style="text-decoration:none">
+        <div class="logo-text" style="font-size:1.6rem">PEDAL</div>
+        <div class="logo-dot" style="width:7px;height:7px"></div>
+      </a>
+      <p>Admin Panel</p>
+    </div>
+    <nav class="adm-nav">
+      <div class="adm-nav-item active" onclick="showPanel('overview',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="adm-nav-item" onclick="showPanel('rentals',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Active Rentals
+        <span class="adm-nav-badge" id="activeCount">4</span>
+      </div>
+      <div class="adm-nav-item" onclick="showPanel('fleet',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a9.96 9.96 0 0 0-7.071 2.929A9.96 9.96 0 0 0 2 12a10 10 0 1 0 10-10z"/><circle cx="12" cy="12" r="3"/></svg>
+        Fleet Status
+      </div>
+      <div class="adm-nav-item" onclick="showPanel('bookings',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/></svg>
+        All Bookings
+      </div>
+      <div class="adm-nav-item" onclick="showPanel('revenue',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Revenue
+      </div>
+      <div class="adm-nav-item" onclick="showPanel('tracker',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Live Tracker
+      </div>
+    </nav>
+    <div class="adm-sb-footer">
+      <button class="adm-logout" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="adm-main">
+    <div class="adm-topbar">
+      <div class="adm-page-title" id="admTitle">Overview</div>
+      <div class="adm-topbar-right">
+        <div class="adm-live-pill"><span style="width:6px;height:6px;border-radius:50%;background:var(--moss-light)"></span>LIVE</div>
+        <span class="adm-time" id="admClock">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="adm-content">
+
+      <!-- OVERVIEW PANEL -->
+      <div class="adm-panel active" id="panel-overview">
+        <div class="alert-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          1 rental is OVERDUE — RVD-2025-003 (Carlos Reyes). Contact rider immediately.
+        </div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-accent" style="background:var(--moss)"></div>
+            <div class="kpi-icon moss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="kpi-num">₱58,420</div>
+            <div class="kpi-lbl">Revenue This Month</div>
+            <div class="kpi-trend up">↑ +18% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-accent" style="background:var(--rust)"></div>
+            <div class="kpi-icon rust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="kpi-num">4</div>
+            <div class="kpi-lbl">Active Rentals</div>
+            <div class="kpi-trend up">↑ 2 started today</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-accent" style="background:#3b82f6"></div>
+            <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="kpi-num">34</div>
+            <div class="kpi-lbl">Total Customers</div>
+            <div class="kpi-trend up">↑ 5 new this week</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-accent" style="background:#fbbf24"></div>
+            <div class="kpi-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="kpi-num">7/10</div>
+            <div class="kpi-lbl">Fleet Available</div>
+            <div class="kpi-trend dn">↓ 3 units out</div>
+          </div>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="chart-head">Weekly Rentals <span id="weekTotal">48 total</span></div>
+            <div class="bar-chart" id="weekChart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head">Fleet by Type</div>
+            <div class="donut-wrap">
+              <svg width="110" height="110" viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#1a1a1a" stroke-width="16"/>
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#4a7c59" stroke-width="16" stroke-dasharray="72 167" stroke-dashoffset="24" transform="rotate(-90 55 55)"/>
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#c4522a" stroke-width="16" stroke-dasharray="48 191" stroke-dashoffset="-48" transform="rotate(-90 55 55)"/>
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#2563eb" stroke-width="16" stroke-dasharray="36 203" stroke-dashoffset="-96" transform="rotate(-90 55 55)"/>
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#b8a98e" stroke-width="16" stroke-dasharray="24 215" stroke-dashoffset="-132" transform="rotate(-90 55 55)"/>
+                <circle cx="55" cy="55" r="38" fill="none" stroke="#6aad7e" stroke-width="16" stroke-dasharray="59 180" stroke-dashoffset="-156" transform="rotate(-90 55 55)"/>
+                <text x="55" y="60" text-anchor="middle" font-family="Anton,sans-serif" font-size="14" fill="#f5f2ed">10</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="dl-item"><span class="dl-dot" style="background:#4a7c59"></span>Mountain (3)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#c4522a"></span>Road (2)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#2563eb"></span>Electric (2)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#b8a98e"></span>City (2)</div>
+                <div class="dl-item"><span class="dl-dot" style="background:#6aad7e"></span>Hybrid (1)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);margin-bottom:28px">
+          <div style="background:var(--dark2);padding:22px">
+            <div class="adm-sec-title" style="font-size:1rem;margin-bottom:16px">Recent Activity</div>
+            <div class="activity-feed" style="background:none;border:none;padding:0;margin:0" id="actFeed"></div>
+          </div>
+          <div style="background:var(--dark2);padding:22px">
+            <div class="adm-sec-title" style="font-size:1rem;margin-bottom:16px">Bike Utilization</div>
+            <div id="utilBars"></div>
+          </div>
+        </div>
+
+        <div class="adm-sec-title">Active Right Now</div>
+        <div id="ovActiveTable"></div>
+      </div>
+
+      <!-- RENTALS PANEL -->
+      <div class="adm-panel" id="panel-rentals">
+        <div class="adm-sec-title">Active &amp; Pending Rentals</div>
+        <div id="rentalsTable"></div>
+      </div>
+
+      <!-- FLEET PANEL -->
+      <div class="adm-panel" id="panel-fleet">
+        <div class="adm-sec-title">Fleet Status</div>
+        <div class="adm-fleet-grid" id="admFleetGrid"></div>
+      </div>
+
+      <!-- BOOKINGS PANEL -->
+      <div class="adm-panel" id="panel-bookings">
+        <div class="adm-sec-title">All Bookings</div>
+        <div id="allBookingsTable"></div>
+      </div>
+
+      <!-- REVENUE PANEL -->
+      <div class="adm-panel" id="panel-revenue">
+        <div class="rev-row">
+          <div class="rev-card">
+            <div class="rev-label">Today</div>
+            <div class="rev-num">₱4,850</div>
+            <div style="font-family:var(--font-m);font-size:.58rem;color:var(--moss-light);margin-top:8px">↑ +22% vs yesterday</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-label">This Month</div>
+            <div class="rev-num">₱58,420</div>
+            <div style="font-family:var(--font-m);font-size:.58rem;color:var(--moss-light);margin-top:8px">↑ +18% vs last month</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-label">This Year</div>
+            <div class="rev-num">₱342,800</div>
+            <div style="font-family:var(--font-m);font-size:.58rem;color:var(--moss-light);margin-top:8px">↑ +31% vs last year</div>
+          </div>
+        </div>
+        <div class="chart-row" style="grid-template-columns:1fr">
+          <div class="chart-card">
+            <div class="chart-head">Monthly Revenue (2025) <span>₱342,800 YTD</span></div>
+            <div class="bar-chart" id="monthChart" style="height:160px;padding-bottom:28px"></div>
+          </div>
+        </div>
+        <div class="adm-sec-title">Top Performing Bikes</div>
+        <div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>Bike</th><th>Category</th><th>Total Rentals</th><th>Revenue</th><th>Utilization</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--chalk)">Trek Marlin 7</td><td><span class="pill pill-active">Mountain</span></td><td>42</td><td style="font-family:var(--font-m);color:var(--moss-light)">₱29,400</td><td><div class="prog-bar" style="width:160px"><div class="prog-fill" style="width:84%"></div></div></td></tr>
+          <tr><td style="color:var(--chalk)">Giant Roam E+</td><td><span class="pill" style="background:rgba(37,99,235,.1);color:#60a5fa;border:1px solid rgba(37,99,235,.25)">Electric</span></td><td>38</td><td style="font-family:var(--font-m);color:var(--moss-light)">₱45,600</td><td><div class="prog-bar" style="width:160px"><div class="prog-fill" style="width:76%"></div></div></td></tr>
+          <tr><td style="color:var(--chalk)">Specialized Sirrus</td><td><span class="pill pill-pending">Hybrid</span></td><td>29</td><td style="font-family:var(--font-m);color:var(--moss-light)">₱17,400</td><td><div class="prog-bar" style="width:160px"><div class="prog-fill" style="width:58%"></div></div></td></tr>
+          <tr><td style="color:var(--chalk)">Cannondale CAAD13</td><td><span class="pill pill-overdue">Road</span></td><td>24</td><td style="font-family:var(--font-m);color:var(--moss-light)">₱19,200</td><td><div class="prog-bar" style="width:160px"><div class="prog-fill" style="width:48%"></div></div></td></tr>
+        </tbody></table></div>
+      </div>
+
+      <!-- TRACKER PANEL -->
+      <div class="adm-panel" id="panel-tracker">
+        <div class="adm-sec-title">Live Tracker</div>
+        <div class="track-layout" style="margin-top:0">
+          <div class="track-sidebar">
+            <div class="track-box">
+              <label>Booking Reference</label>
+              <div class="track-input-row">
+                <input type="text" id="admTrackCode" placeholder="PBK-2025-001" maxlength="15" onkeydown="if(event.key==='Enter')admTrack()"/>
+                <button class="btn-track" onclick="admTrack()">TRACK</button>
+              </div>
+              <span class="ferr" id="admTrackErr"></span>
+              <div class="demo-pills" style="margin-top:10px">
+                <button class="dpill" onclick="admQuick('PBK-2025-001')">PBK-001</button>
+                <button class="dpill" onclick="admQuick('PBK-2025-002')">PBK-002</button>
+                <button class="dpill" onclick="admQuick('PBK-2025-003')">PBK-003</button>
+              </div>
+            </div>
+            <div class="rip" id="admRip" style="display:none">
+              <div class="rip-head">
+                <div class="rip-live"><span class="rip-ld"></span>LIVE</div>
+                <button class="btn-stop" onclick="admStopTrack()">✕ STOP</button>
+              </div>
+              <div class="rip-row"><span>Rider</span><span id="aRipRider">--</span></div>
+              <div class="rip-row"><span>Bike</span><span id="aRipBike">--</span></div>
+              <div class="rip-row"><span>Started</span><span id="aRipStart">--</span></div>
+              <div class="rip-row"><span>Returns</span><span id="aRipEnd">--</span></div>
+              <div class="rip-row hi"><span>Time Left</span><span id="aRipLeft">--</span></div>
+              <div class="rip-row hi"><span>Speed</span><span id="aRipSpeed">--</span></div>
+              <div class="rip-row"><span>Last Update</span><span id="aRipUpdate">--</span></div>
+            </div>
+            <div class="sim-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Admin-level GPS access to all active bookings.</div>
+          </div>
+          <div class="track-map-wrap">
+            <div id="admTMap" class="track-map">
+              <div class="track-map-ph" id="admTMapPh">
+                <div class="tp-pulse"></div>
+                <span style="font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase">Awaiting Input</span>
+              </div>
+            </div>
+            <div class="tleg" id="admTLeg" style="display:none">
+              <div class="tleg-item"><span class="tld tld-g"></span>Rider</div>
+              <div class="tleg-item"><span class="tld tld-o"></span>Shop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /adm-content -->
+  </div><!-- /adm-main -->
+</div><!-- /adminDash -->
+
+<!-- ═══════════════════════════════
+     MAIN SITE
+═══════════════════════════════ -->
+<div id="mainSite">
+<header id="hdr">
+  <div class="hdr-inner">
+    <a href="#hero" class="logo">
+      <div class="logo-text">PEDAL</div>
+      <div class="logo-dot"></div>
+      <div class="logo-tag">Bike Rentals · Davao</div>
+    </a>
+    <nav>
+      <a href="#fleet" class="nav-a">Fleet</a>
+      <a href="#how" class="nav-a">How It Works</a>
+      <a href="#book" class="nav-a">Rent Now</a>
+      <a href="#track" class="nav-a">Track</a>
+      <a href="#contact" class="nav-a">Contact</a>
+    </nav>
+    <button class="btn-admin-hdr" onclick="showLogin()">⚙ Admin</button>
+    <button class="btn-rent-hdr" onclick="scrollTo('book')">RENT NOW</button>
+    <button class="ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob-nav" id="mobNav">
+    <a href="#fleet" class="mob-nav-a" onclick="closeMob()">Fleet</a>
+    <a href="#how" class="mob-nav-a" onclick="closeMob()">How It Works</a>
+    <a href="#book" class="mob-nav-a" onclick="closeMob()">Rent Now</a>
+    <a href="#track" class="mob-nav-a" onclick="closeMob()">Track</a>
+    <a href="#contact" class="mob-nav-a" onclick="closeMob()">Contact</a>
+    <a href="#" class="mob-nav-a" onclick="closeMob();showLogin()">Admin Login</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Available Now — Davao City</div>
+    <h1 class="hero-h1">
+      <span>EXPLORE</span>
+      <span class="accent">FREELY.</span>
+      <span class="outline">PEDAL.</span>
+    </h1>
+    <p class="hero-sub">Premium bicycle rentals by the hour or by the day. Mountain bikes, road bikes, electric — all maintained, all ready. Minimum 1 hour.</p>
+    <div class="hero-ctas">
+      <button class="btn-prim" onclick="scrollTo('fleet')">
+        Browse Fleet
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-sec" onclick="scrollTo('book')">Book Now</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Bikes</div></div>
+      <div class="hstat"><div class="hstat-n">₱80</div><div class="hstat-l">From /hr</div></div>
+      <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Support</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-circle hero-circle2"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-right-inner">
+      <div class="hero-bike-svg">
+        <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <!-- Rear wheel -->
+          <circle cx="120" cy="220" r="88" fill="none" stroke="#4a7c59" stroke-width="8" opacity=".3"/>
+          <circle cx="120" cy="220" r="88" fill="none" stroke="#6aad7e" stroke-width="3"/>
+          <circle cx="120" cy="220" r="66" fill="none" stroke="#6aad7e" stroke-width="1.5" stroke-dasharray="8 8" opacity=".4"/>
+          <circle cx="120" cy="220" r="12" fill="#4a7c59"/>
+          <!-- Spokes rear -->
+          <line x1="120" y1="132" x2="120" y2="308" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="32" y1="220" x2="208" y2="220" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="57" y1="145" x2="183" y2="295" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="183" y1="145" x2="57" y2="295" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <!-- Front wheel -->
+          <circle cx="360" cy="220" r="88" fill="none" stroke="#4a7c59" stroke-width="8" opacity=".3"/>
+          <circle cx="360" cy="220" r="88" fill="none" stroke="#6aad7e" stroke-width="3"/>
+          <circle cx="360" cy="220" r="66" fill="none" stroke="#6aad7e" stroke-width="1.5" stroke-dasharray="8 8" opacity=".4"/>
+          <circle cx="360" cy="220" r="12" fill="#4a7c59"/>
+          <!-- Spokes front -->
+          <line x1="360" y1="132" x2="360" y2="308" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="272" y1="220" x2="448" y2="220" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="297" y1="145" x2="423" y2="295" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <line x1="423" y1="145" x2="297" y2="295" stroke="#6aad7e" stroke-width="1.5" opacity=".4"/>
+          <!-- Frame -->
+          <path d="M120 220 L240 120 L360 220" fill="none" stroke="#f5f2ed" stroke-width="5" stroke-linecap="round"/>
+          <path d="M240 120 L200 220" fill="none" stroke="#f5f2ed" stroke-width="5" stroke-linecap="round"/>
+          <path d="M200 220 L120 220" fill="none" stroke="#f5f2ed" stroke-width="4" stroke-linecap="round"/>
+          <path d="M200 220 L360 220" fill="none" stroke="#f5f2ed" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+          <path d="M240 120 L260 80" fill="none" stroke="#f5f2ed" stroke-width="5" stroke-linecap="round"/>
+          <!-- Fork -->
+          <path d="M360 220 L340 140 L260 80" fill="none" stroke="#f5f2ed" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Handlebar -->
+          <path d="M250 78 Q260 68 280 72 Q290 74 288 82" fill="none" stroke="#f5f2ed" stroke-width="4" stroke-linecap="round"/>
+          <!-- Seat -->
+          <path d="M235 118 Q242 108 255 110 Q268 112 264 118" fill="none" stroke="#f5f2ed" stroke-width="5" stroke-linecap="round"/>
+          <line x1="248" y1="113" x2="200" y2="220" stroke="#f5f2ed" stroke-width="3.5" opacity=".7"/>
+          <!-- Crank and pedal -->
+          <circle cx="200" cy="220" r="18" fill="none" stroke="#6aad7e" stroke-width="3"/>
+          <circle cx="200" cy="220" r="6" fill="#6aad7e"/>
+          <line x1="200" y1="202" x2="218" y2="236" stroke="#6aad7e" stroke-width="4" stroke-linecap="round"/>
+          <line x1="182" y1="236" x2="218" y2="236" stroke="#6aad7e" stroke-width="3" stroke-linecap="round"/>
+          <!-- Chain ring glow -->
+          <circle cx="200" cy="220" r="28" fill="none" stroke="#4a7c59" stroke-width="1" opacity=".3" stroke-dasharray="5 3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-bar"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner"></div>
+</div>
+
+<!-- FLEET -->
+<section class="fleet-sec" id="fleet">
+  <div class="sec-wrap">
+    <div class="fleet-top">
+      <div>
+        <div class="sec-label">Our Fleet</div>
+        <h2 class="sec-title">Choose Your<br><span style="color:var(--moss)">Ride</span></h2>
+        <p class="sec-sub" style="margin-top:10px">Click any bike to see full specs, image gallery & details.</p>
+      </div>
+      <div class="fleet-filters">
+        <button class="flt-btn active" data-f="all">All</button>
+        <button class="flt-btn" data-f="mountain">Mountain</button>
+        <button class="flt-btn" data-f="road">Road</button>
+        <button class="flt-btn" data-f="hybrid">Hybrid</button>
+        <button class="flt-btn" data-f="electric">Electric</button>
+        <button class="flt-btn" data-f="city">City</button>
+      </div>
+    </div>
+    <div class="fleet-grid" id="fleetGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-sec" id="how">
+  <div class="sec-wrap">
+    <div class="sec-label">Process</div>
+    <h2 class="sec-title" style="color:var(--chalk)">How It <span style="color:var(--moss-light)">Works</span></h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <div class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Pick Your Dates</h3>
+        <p>Set start and end time. Minimum 1 hour. Hourly or daily rates apply automatically.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <div class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.071 4.929a10 10 0 1 0 0 14.142"/></svg></div>
+        <h3>Choose Your Bike</h3>
+        <p>Browse 10 premium bicycles. Click to view full specs, multiple photos, and key features.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <div class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <h3>Set Your Route</h3>
+        <p>Search your destination. See the route and distance on the map before you confirm.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">04</div>
+        <div class="how-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3>Confirm &amp; Ride</h3>
+        <p>Submit your inquiry. Track your rental in real time with your booking reference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="book-sec" id="book">
+  <div class="sec-wrap">
+    <div class="book-inner">
+      <div class="book-left">
+        <div class="sec-label">Book Now</div>
+        <h2 class="sec-title">Rent Your<br><span style="color:var(--moss)">Bicycle</span></h2>
+        <p class="sec-sub" style="margin-top:12px">Min 1 hour. Hourly or daily rates calculated live.</p>
+        <div class="dur-badge" id="durBadge" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span id="durText">--</span>
+        </div>
+        <div class="price-card">
+          <div class="price-card-label">Live Price Estimate</div>
+          <div class="pricing-rows">
+            <div class="price-row"><span>Bike rate</span><span id="priceRate">Select a bike</span></div>
+            <div class="price-row"><span>Duration</span><span id="priceDur">--</span></div>
+            <div class="price-total-row"><span>Total Est.</span><span id="priceTotal">--</span></div>
+          </div>
+        </div>
+        <div class="map-panel">
+          <div class="mp-hdr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Destination Route
+          </div>
+          <div id="bookMap" class="map-box">
+            <div class="map-ph" id="mapPh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="36" height="36"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <span>Search a destination to see the route</span>
+            </div>
+          </div>
+          <div class="route-info" id="routeInfo" style="display:none">
+            <div class="ri-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span id="routeDist">--</span></div>
+            <div class="ri-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="routeTime">--</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form class="form-card" id="rentForm" novalidate>
+          <!-- Step 1 -->
+          <div class="fstep active" id="fs1">
+            <div class="step-prog"><div class="sp-dot active">1</div><div class="sp-line"></div><div class="sp-dot">2</div><div class="sp-line"></div><div class="sp-dot">3</div></div>
+            <div class="fstep-title">Your Details</div>
+            <div class="frow">
+              <div class="fgroup">
+                <label>First Name</label>
+                <div class="iw"><input type="text" id="firstName" placeholder="Juan" oninput="lv('firstName')"/><span class="vs" id="vs-firstName"></span></div>
+                <div class="ferr" id="err-firstName"></div>
+              </div>
+              <div class="fgroup">
+                <label>Last Name</label>
+                <div class="iw"><input type="text" id="lastName" placeholder="Dela Cruz" oninput="lv('lastName')"/><span class="vs" id="vs-lastName"></span></div>
+                <div class="ferr" id="err-lastName"></div>
+              </div>
+            </div>
+            <div class="fgroup">
+              <label>Phone Number</label>
+              <div class="pfx-wrap"><span class="pfx">+63</span><input type="tel" id="phone" placeholder="9XXXXXXXXX" maxlength="10" oninput="lv('phone')"/></div>
+              <div class="ferr" id="err-phone"></div>
+            </div>
+            <div class="fgroup">
+              <label>Email</label>
+              <div class="iw"><input type="email" id="email" placeholder="juan@email.com" oninput="lv('email')"/><span class="vs" id="vs-email"></span></div>
+              <div class="ferr" id="err-email"></div>
+            </div>
+            <button type="button" class="btn-next" onclick="ns(1)">Next: Choose Bike <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+          <!-- Step 2 -->
+          <div class="fstep" id="fs2">
+            <div class="step-prog"><div class="sp-dot done">✓</div><div class="sp-line active"></div><div class="sp-dot active">2</div><div class="sp-line"></div><div class="sp-dot">3</div></div>
+            <div class="fstep-title">Bike &amp; Schedule</div>
+            <div class="fgroup">
+              <label>Select Bicycle</label>
+              <div class="sel-wrap"><select id="bikeSelect" onchange="calcPrice()"><option value="">-- Choose a bike --</option></select><svg class="sel-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+              <div class="ferr" id="err-bike"></div>
+            </div>
+            <div class="frow">
+              <div class="fgroup">
+                <label>Start Date &amp; Time</label>
+                <input type="datetime-local" id="startDt" onchange="onDtChange()"/>
+                <div class="ferr" id="err-startDt"></div>
+              </div>
+              <div class="fgroup">
+                <label>End Date &amp; Time</label>
+                <input type="datetime-local" id="endDt" onchange="onDtChange()"/>
+                <div class="ferr" id="err-endDt"></div>
+              </div>
+            </div>
+            <div class="min-warn" id="minWarn" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Minimum 1 hour — end time auto-adjusted.
+            </div>
+            <div class="dur-disp" id="durDisp" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span id="durDispTxt">--</span>
+            </div>
+            <div class="fbtn-row">
+              <button type="button" class="btn-back" onclick="ps(2)">← Back</button>
+              <button type="button" class="btn-next" onclick="ns(2)">Next: Destination <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="fstep" id="fs3">
+            <div class="step-prog"><div class="sp-dot done">✓</div><div class="sp-line active"></div><div class="sp-dot done">✓</div><div class="sp-line active"></div><div class="sp-dot active">3</div></div>
+            <div class="fstep-title">Destination &amp; Confirm</div>
+            <div class="fgroup">
+              <label>Search Destination</label>
+              <div class="iw"><input type="text" id="dest" placeholder="e.g. Eden Nature Park, Samal..." autocomplete="off" oninput="onDestIn()"/><span class="vs" id="vs-dest"></span></div>
+              <div class="ac-list" id="acList"></div>
+              <div class="ferr" id="err-dest"></div>
+            </div>
+            <div class="fgroup">
+              <label>Notes / Special Requests</label>
+              <textarea id="notes" rows="3" placeholder="Helmet size, pickup time, anything else..."></textarea>
+            </div>
+            <div class="summary-card">
+              <div class="sum-ttl">Order Summary</div>
+              <div class="sum-row"><span>Rider</span><span id="sName">--</span></div>
+              <div class="sum-row"><span>Bike</span><span id="sBike">--</span></div>
+              <div class="sum-row"><span>From</span><span id="sFrom">--</span></div>
+              <div class="sum-row"><span>To</span><span id="sTo">--</span></div>
+              <div class="sum-row"><span>Duration</span><span id="sDur">--</span></div>
+              <div class="sum-row"><span>Destination</span><span id="sDest">--</span></div>
+              <div class="sum-total"><span>Total Estimate</span><span id="sTotal">--</span></div>
+            </div>
+            <div class="fbtn-row">
+              <button type="button" class="btn-back" onclick="ps(3)">← Back</button>
+              <button type="submit" class="btn-submit" id="subBtn">
+                <span id="subTxt">Submit Inquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section class="track-sec" id="track">
+  <div class="sec-wrap">
+    <div class="sec-label">Live Tracking</div>
+    <h2 class="sec-title">Track Your <span style="color:var(--moss)">Rental</span></h2>
+    <div class="track-layout">
+      <div class="track-sidebar">
+        <div class="track-box">
+          <label>Booking Reference</label>
+          <div class="track-input-row">
+            <input type="text" id="trackCode" placeholder="PBK-2025-001" maxlength="15" onkeydown="if(event.key==='Enter')doTrack()"/>
+            <button class="btn-track" onclick="doTrack()">TRACK</button>
+          </div>
+          <div class="ferr" id="err-track"></div>
+          <div class="demo-pills">
+            <span style="font-family:var(--font-m);font-size:.55rem;color:var(--muted);letter-spacing:1px">Try:</span>
+            <button class="dpill" onclick="document.getElementById('trackCode').value='PBK-2025-001'">PBK-001</button>
+            <button class="dpill" onclick="document.getElementById('trackCode').value='PBK-2025-002'">PBK-002</button>
+          </div>
+        </div>
+        <div class="rip" id="rip" style="display:none">
+          <div class="rip-head">
+            <div class="rip-live"><span class="rip-ld"></span>LIVE</div>
+            <button class="btn-stop" onclick="stopTrack()">✕ STOP</button>
+          </div>
+          <div class="rip-row"><span>Rider</span><span id="ripRider">--</span></div>
+          <div class="rip-row"><span>Bike</span><span id="ripBike">--</span></div>
+          <div class="rip-row"><span>Started</span><span id="ripStart">--</span></div>
+          <div class="rip-row"><span>Returns</span><span id="ripEnd">--</span></div>
+          <div class="rip-row hi"><span>Time Left</span><span id="ripLeft">--</span></div>
+          <div class="rip-row hi"><span>Speed</span><span id="ripSpeed">--</span></div>
+          <div class="rip-row"><span>Updated</span><span id="ripUpdate">--</span></div>
+        </div>
+        <div class="sim-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Simulated GPS demo. Connect real hardware via backend in production.</div>
+      </div>
+      <div class="track-map-wrap">
+        <div id="trackMap" class="track-map">
+          <div class="track-map-ph" id="trackMapPh">
+            <div class="tp-pulse"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="48" height="48" opacity=".3"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span style="font-family:var(--font-m);font-size:.65rem;letter-spacing:2px;text-transform:uppercase">Awaiting tracking input</span>
+          </div>
+        </div>
+        <div class="tleg" id="trackLeg" style="display:none">
+          <div class="tleg-item"><span class="tld tld-o"></span>Rider</div>
+          <div class="tleg-item"><span class="tld tld-g"></span>Shop</div>
+          <div class="tleg-item"><span class="tld tld-b"></span>Destination</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="sec-wrap">
+    <div class="sec-label">Get In Touch</div>
+    <h2 class="sec-title">Contact <span style="color:var(--moss)">Us</span></h2>
+    <div class="contact-grid">
+      <div class="ccard">
+        <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6.09 6.09l1.65-1.65a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Call Us</h3>
+        <p>+63 912 345 6789<br/>Available 7am – 8pm daily</p>
+      </div>
+      <div class="ccard">
+        <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h3>Email Us</h3>
+        <p>hello@pedaldavao.ph<br/>Reply within 1 hour</p>
+      </div>
+      <div class="ccard">
+        <div class="cc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <h3>Find Us</h3>
+        <p>Matina, Davao City<br/>Open 7am – 8pm daily</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-family:var(--font-h);font-size:1.4rem;color:var(--chalk)">PEDAL</span>
+      <div style="width:7px;height:7px;background:var(--moss);border-radius:50%"></div>
+    </div>
+    <p class="footer-copy">© 2025 Pedal Bicycle Rentals · Davao City · Ride responsibly.</p>
+  </div>
+</footer>
+</div><!-- /mainSite -->
+
+<!-- BIKE DETAIL MODAL -->
+<div class="bike-ov" id="bikeOv">
+  <div class="bike-det">
+    <button class="bike-det-close" onclick="closeBikeModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="bike-gallery" id="bgGallery">
+      <div class="gallery-main" id="bgMain"></div>
+      <div class="gallery-thumbs" id="bgThumbs"></div>
+      <button class="gallery-nav prev" id="bgPrev" onclick="galleryNav(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="gallery-nav next" id="bgNext" onclick="galleryNav(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="bike-det-body">
+      <div class="avail-pill" id="bdAvail"></div>
+      <div class="bike-det-top">
+        <div class="bike-det-titles">
+          <div class="bike-det-name" id="bdName"></div>
+          <div class="bike-det-brand" id="bdBrand"></div>
+        </div>
+        <div class="bike-det-prices">
+          <div class="bike-det-price-hr" id="bdPriceHr"></div>
+          <div class="bike-det-price-day" id="bdPriceDay"></div>
+        </div>
+      </div>
+      <div class="bike-det-desc" id="bdDesc"></div>
+      <div class="specs-grid" id="bdSpecs"></div>
+      <div class="feat-section">
+        <div class="feat-title">Features &amp; Highlights</div>
+        <div class="feat-list" id="bdFeats"></div>
+      </div>
+      <div class="bike-det-acts">
+        <button class="btn-prim" style="flex:1;justify-content:center" onclick="bookFromModal()">
+          Book This Bike
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-sec" onclick="closeBikeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-ov" id="succModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="30" height="30"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div>
+        <h2>Booking Submitted!</h2>
+        <p id="succMsg"></p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-ref" id="succRef"></div>
+      <div class="modal-dets" id="succDets"></div>
+      <div class="modal-acts">
+        <button class="btn-prim" onclick="closeSucc()">Got it!</button>
+        <button class="btn-sec" onclick="goTrack()">Track My Ride</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ════════════════════════════════════
+   CONFIG
+════════════════════════════════════ */
+const SHOP_LAT=7.0707, SHOP_LNG=125.6087;
+const SHOP_NAME='PEDAL Bicycle Rentals — Matina, Davao City';
+const MIN_HOURS=1;
+
+/* ════════════════════════════════════
+   BIKE DATA — with multiple SVG "gallery images"
+════════════════════════════════════ */
+// Each bike has a gallerySvgs array of SVG markup strings (simulating multiple photos)
+function mkBikeSvg(color1,color2,style){
+  // Returns a bike SVG in different "angles/colors" for the gallery
+  const styles={
+    side:`<svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <circle cx="90" cy="170" r="62" fill="none" stroke="${color1}" stroke-width="6" opacity=".3"/>
+      <circle cx="90" cy="170" r="62" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <circle cx="90" cy="170" r="42" fill="none" stroke="${color1}" stroke-width="1.2" stroke-dasharray="6 6" opacity=".35"/>
+      <circle cx="90" cy="170" r="9" fill="${color1}"/>
+      <line x1="90" y1="108" x2="90" y2="232" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <line x1="28" y1="170" x2="152" y2="170" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <line x1="46" y1="108" x2="134" y2="232" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <line x1="134" y1="108" x2="46" y2="232" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <circle cx="290" cy="170" r="62" fill="none" stroke="${color1}" stroke-width="6" opacity=".3"/>
+      <circle cx="290" cy="170" r="62" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <circle cx="290" cy="170" r="42" fill="none" stroke="${color1}" stroke-width="1.2" stroke-dasharray="6 6" opacity=".35"/>
+      <circle cx="290" cy="170" r="9" fill="${color1}"/>
+      <line x1="290" y1="108" x2="290" y2="232" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <line x1="228" y1="170" x2="352" y2="170" stroke="${color1}" stroke-width="1.5" opacity=".35"/>
+      <path d="M90 170 L180 88 L290 170" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M180 88 L158 170" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M158 170 L90 170" fill="none" stroke="${color2}" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+      <path d="M158 170 L290 170" fill="none" stroke="${color2}" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <path d="M180 88 L195 54" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M290 170 L272 104 L195 54" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M186 52 Q195 42 210 46 Q219 48 217 57" fill="none" stroke="${color2}" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M190 90 Q196 80 208 82 Q218 84 215 90" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="158" cy="170" r="14" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <circle cx="158" cy="170" r="5" fill="${color1}"/>
+      <circle cx="158" cy="170" r="20" fill="none" stroke="${color1}" stroke-width="1" opacity=".2" stroke-dasharray="4 3"/>
+    </svg>`,
+    detail:`<svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <rect x="60" y="60" width="260" height="120" rx="4" fill="none" stroke="${color1}" stroke-width="1" opacity=".15" stroke-dasharray="4 4"/>
+      <text x="190" y="28" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="${color1}" opacity=".4" letter-spacing="4">FRAME DETAIL</text>
+      <circle cx="90" cy="170" r="55" fill="none" stroke="${color1}" stroke-width="5" opacity=".25"/>
+      <circle cx="90" cy="170" r="55" fill="none" stroke="${color1}" stroke-width="2"/>
+      <circle cx="90" cy="170" r="8" fill="${color1}"/>
+      <circle cx="290" cy="170" r="55" fill="none" stroke="${color1}" stroke-width="5" opacity=".25"/>
+      <circle cx="290" cy="170" r="55" fill="none" stroke="${color1}" stroke-width="2"/>
+      <circle cx="290" cy="170" r="8" fill="${color1}"/>
+      <path d="M90 170 L185 90 L290 170" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M185 90 L160 170" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M185 90 L200 55" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M290 170 L270 100 L200 55" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="155" cy="170" r="16" fill="none" stroke="${color1}" stroke-width="3"/>
+      <circle cx="155" cy="170" r="6" fill="${color1}"/>
+      <path d="M195 55 Q200 44 215 46 Q225 48 222 57" fill="none" stroke="${color2}" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="155" y1="154" x2="168" y2="183" stroke="${color1}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="140" y1="183" x2="168" y2="183" stroke="${color1}" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="90" cy="170" r="30" fill="none" stroke="${color1}" stroke-width="1" opacity=".2" stroke-dasharray="3 3"/>
+      <circle cx="290" cy="170" r="30" fill="none" stroke="${color1}" stroke-width="1" opacity=".2" stroke-dasharray="3 3"/>
+    </svg>`,
+    angle:`<svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <text x="190" y="28" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="${color1}" opacity=".4" letter-spacing="4">3/4 VIEW</text>
+      <ellipse cx="100" cy="175" rx="65" ry="22" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <ellipse cx="100" cy="175" rx="44" ry="14" fill="none" stroke="${color1}" stroke-width="1.2" stroke-dasharray="5 5" opacity=".35"/>
+      <ellipse cx="100" cy="175" rx="10" ry="5" fill="${color1}"/>
+      <ellipse cx="290" cy="175" rx="65" ry="22" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <ellipse cx="290" cy="175" rx="44" ry="14" fill="none" stroke="${color1}" stroke-width="1.2" stroke-dasharray="5 5" opacity=".35"/>
+      <ellipse cx="290" cy="175" rx="10" ry="5" fill="${color1}"/>
+      <path d="M100 175 L190 95 L290 175" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M190 95 L165 175" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M165 175 L100 175" fill="none" stroke="${color2}" stroke-width="3.5" opacity=".7" stroke-linecap="round"/>
+      <path d="M190 95 L205 60" fill="none" stroke="${color2}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M290 175 L272 108 L205 60" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M196 58 Q205 47 220 50 Q230 53 228 62" fill="none" stroke="${color2}" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M193 97 Q200 87 214 90 Q223 93 220 98" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="165" cy="175" rx="15" ry="7" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <ellipse cx="165" cy="175" rx="6" ry="4" fill="${color1}"/>
+      <line x1="165" y1="168" x2="176" y2="192" stroke="${color1}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="154" y1="192" x2="176" y2="192" stroke="${color1}" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    spec:`<svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <text x="190" y="28" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="${color1}" opacity=".4" letter-spacing="4">SPEC SHEET</text>
+      <rect x="20" y="40" width="340" height="170" rx="2" fill="none" stroke="${color1}" stroke-width=".8" opacity=".12"/>
+      <circle cx="96" cy="172" r="56" fill="none" stroke="${color1}" stroke-width="4.5" opacity=".2"/>
+      <circle cx="96" cy="172" r="56" fill="none" stroke="${color1}" stroke-width="2"/>
+      <circle cx="96" cy="172" r="8" fill="${color1}"/>
+      <circle cx="288" cy="172" r="56" fill="none" stroke="${color1}" stroke-width="4.5" opacity=".2"/>
+      <circle cx="288" cy="172" r="56" fill="none" stroke="${color1}" stroke-width="2"/>
+      <circle cx="288" cy="172" r="8" fill="${color1}"/>
+      <path d="M96 172 L186 93 L288 172" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M186 93 L162 172" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M186 93 L200 58" fill="none" stroke="${color2}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M288 172 L270 103 L200 58" fill="none" stroke="${color2}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="162" cy="172" r="14" fill="none" stroke="${color1}" stroke-width="2.5"/>
+      <circle cx="162" cy="172" r="5" fill="${color1}"/>
+      <line x1="40" y1="52" x2="40" y2="202" stroke="${color1}" stroke-width=".5" opacity=".15"/>
+      <line x1="70" y1="52" x2="70" y2="202" stroke="${color1}" stroke-width=".5" opacity=".15"/>
+      <line x1="100" y1="52" x2="100" y2="202" stroke="${color1}" stroke-width=".5" opacity=".1"/>
+      <line x1="20" y1="80" x2="360" y2="80" stroke="${color1}" stroke-width=".5" opacity=".1"/>
+      <line x1="20" y1="140" x2="360" y2="140" stroke="${color1}" stroke-width=".5" opacity=".1"/>
+    </svg>`
+  };
+  return styles[style]||styles.side;
+}
+
+const BIKES=[
+  {
+    id:1,name:'Marlin 7',brand:'Trek',type:'mountain',emoji:'🚵',
+    priceHr:120,priceDay:750,available:true,
+    desc:'The Trek Marlin 7 is a confidence-inspiring trail destroyer built for all-day adventures. With a lightweight Alpha Silver aluminum frame and Shimano hydraulic disc brakes, it handles Davao\'s mountain trails and technical descents with authority.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'Alpha Silver Aluminum'},
+      {icon:'🔧',label:'Fork',val:'SR Suntour XCT, 100mm'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Alivio 1x9'},
+      {icon:'🛑',label:'Brakes',val:'Hydraulic Disc'},
+      {icon:'🔩',label:'Wheels',val:'29" TLR Ready'},
+      {icon:'⚖️',label:'Weight',val:'13.6 kg'},
+    ],
+    features:['Hydraulic Disc Brakes','Dropper Post Ready','Tubeless Ready Tires','Trail Geometry','29" Wheels','Shimano Alivio'],
+    colors:['#4a7c59','#2d5a3d'],
+  },
+  {
+    id:2,name:'CAAD13',brand:'Cannondale',type:'road',emoji:'🚴',
+    priceHr:150,priceDay:950,available:true,
+    desc:'The Cannondale CAAD13 is the fastest aluminum road bike money can buy. Refined geometry, stiff SmartForm alloy, and race-ready components make this the go-to for anyone who wants to feel the wind at speed on Davao\'s roads.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'SmartForm C1 Alloy'},
+      {icon:'🔧',label:'Fork',val:'CAAD13 Full Carbon'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano 105 2x11'},
+      {icon:'🛑',label:'Brakes',val:'Shimano 105 Flat-mount'},
+      {icon:'🔩',label:'Wheels',val:'700c Mavic Aksium'},
+      {icon:'⚖️',label:'Weight',val:'8.5 kg'},
+    ],
+    features:['Carbon Fork','Shimano 105 11-speed','Flat-mount Disc','Race Geometry','Aero Tubing','Mavic Aksium Wheels'],
+    colors:['#c4522a','#8b2000'],
+  },
+  {
+    id:3,name:'Sirrus X 4.0',brand:'Specialized',type:'hybrid',emoji:'🚲',
+    priceHr:100,priceDay:600,available:true,
+    desc:'The Specialized Sirrus X 4.0 blurs the line between speed and versatility. Equally at home on paved roads, gravel paths, and light trails, it\'s the ideal bike for exploring Davao by any means necessary.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'A1 Premium Aluminum'},
+      {icon:'🔧',label:'Fork',val:'Specialized Body Geometry'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Deore 1x10'},
+      {icon:'🛑',label:'Brakes',val:'Tektro Hydraulic Disc'},
+      {icon:'🔩',label:'Wheels',val:'700c x 38c Gravel'},
+      {icon:'⚖️',label:'Weight',val:'10.8 kg'},
+    ],
+    features:['Versatile Geometry','Wide Gravel Tires','Fender Mounts','Rack Compatible','Hydraulic Disc','Body Geometry Saddle'],
+    colors:['#6aad7e','#4a7c59'],
+  },
+  {
+    id:4,name:'Roam E+ 2',brand:'Giant',type:'electric',emoji:'⚡',
+    priceHr:220,priceDay:1400,available:true,
+    desc:'The Giant Roam E+ brings electric assist to the hybrid category. With Giant\'s SyncDrive Sport motor and 500Wh battery, you can cover incredible distances without breaking a sweat — perfect for all-day Davao explorations.',
+    specs:[
+      {icon:'⚡',label:'Motor',val:'Giant SyncDrive Sport 80Nm'},
+      {icon:'🔋',label:'Battery',val:'500Wh EnergyPak'},
+      {icon:'📏',label:'Range',val:'Up to 130 km'},
+      {icon:'🛑',label:'Brakes',val:'Shimano BR-MT520 Hyd.'},
+      {icon:'⚙️',label:'Frame',val:'AluxX SL Aluminum'},
+      {icon:'⚖️',label:'Weight',val:'24.5 kg'},
+    ],
+    features:['SyncDrive Sport Motor','500Wh Battery','EnergyPak Display','5 Assist Modes','Walk Assist','USB Charging Port'],
+    colors:['#2563eb','#1e40af'],
+  },
+  {
+    id:5,name:'Escape 3',brand:'Giant',type:'city',emoji:'🏙️',
+    priceHr:80,priceDay:480,available:false,
+    desc:'The Giant Escape 3 is the essential city companion — lightweight, comfortable, and perfectly geared for Davao\'s urban streets. Upright geometry keeps you relaxed and visible in traffic.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'AluxX Aluminum'},
+      {icon:'🔧',label:'Fork',val:'Advanced-Grade Composite'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Acera 3x8'},
+      {icon:'🛑',label:'Brakes',val:'Tektro Mechanical Disc'},
+      {icon:'🔩',label:'Wheels',val:'700c x 32c City'},
+      {icon:'⚖️',label:'Weight',val:'9.8 kg'},
+    ],
+    features:['Upright Ergonomics','Fender &amp; Rack Ready','Reflective Tires','City Geometry','Kickstand Included','Lightweight Alloy'],
+    colors:['#b8a98e','#7a6a55'],
+  },
+  {
+    id:6,name:'Rockhopper Pro',brand:'Specialized',type:'mountain',emoji:'🏔️',
+    priceHr:130,priceDay:800,available:true,
+    desc:'The Specialized Rockhopper Pro is a hardtail built to exceed expectations. Its FACT 9m carbon fiber fork soaks up trail chatter while the agile geometry enables precise cornering on Davao\'s rugged terrain.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'A1 Premium Aluminum'},
+      {icon:'🔧',label:'Fork',val:'FACT 9m Carbon, 120mm'},
+      {icon:'⛓',label:'Drivetrain',val:'SRAM SX Eagle 1x12'},
+      {icon:'🛑',label:'Brakes',val:'SRAM DB8 Hydraulic'},
+      {icon:'🔩',label:'Wheels',val:'29" Slaughter Tires'},
+      {icon:'⚖️',label:'Weight',val:'12.3 kg'},
+    ],
+    features:['Carbon Fork','SRAM Eagle 12-speed','SRAM Hydraulic Brakes','29" Trail Tires','Trail Geometry','Boost Spacing'],
+    colors:['#4a7c59','#8b2000'],
+  },
+  {
+    id:7,name:'SuperSix EVO',brand:'Cannondale',type:'road',emoji:'🚴',
+    priceHr:180,priceDay:1150,available:true,
+    desc:'A race-bred machine that translates to an unforgettable road experience. The SuperSix EVO\'s aerodynamic carbon frame slices through wind, while its balanced geometry keeps longer rides comfortable.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'BallisTec Carbon'},
+      {icon:'🔧',label:'Fork',val:'HollowGram KNØT'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Ultegra R8000'},
+      {icon:'🛑',label:'Brakes',val:'Ultegra R8070 Hyd.'},
+      {icon:'🔩',label:'Wheels',val:'WheelSystem 45'},
+      {icon:'⚖️',label:'Weight',val:'7.1 kg'},
+    ],
+    features:['BallisTec Carbon Frame','Ultegra 11-speed','Carbon Wheels','Aero Tubing','Race Geometry','Integrated Cockpit'],
+    colors:['#c4522a','#1a1a1a'],
+  },
+  {
+    id:8,name:'Fastroad E+ EX',brand:'Giant',type:'electric',emoji:'⚡',
+    priceHr:240,priceDay:1500,available:false,
+    desc:'The Giant Fastroad E+ EX is an electric road speed machine. Its slim, integrated battery and powerful motor are hidden within a sleek frame that looks and handles just like a premium road bike.',
+    specs:[
+      {icon:'⚡',label:'Motor',val:'Giant SyncDrive Core'},
+      {icon:'🔋',label:'Battery',val:'400Wh Integrated'},
+      {icon:'📏',label:'Range',val:'Up to 100 km'},
+      {icon:'🛑',label:'Brakes',val:'Shimano RS505 Hyd.'},
+      {icon:'⚙️',label:'Frame',val:'Advanced Grade Composite'},
+      {icon:'⚖️',label:'Weight',val:'11.2 kg'},
+    ],
+    features:['Integrated Battery Design','3 Assist Modes','Road Geometry','Carbon Frame','Hydraulic Disc','Anti-theft Lock'],
+    colors:['#2563eb','#6aad7e'],
+  },
+  {
+    id:9,name:'FX 3 Disc',brand:'Trek',type:'city',emoji:'🏙️',
+    priceHr:90,priceDay:540,available:true,
+    desc:'The Trek FX 3 is the urban commuter perfected. Fast, comfortable, and equipped with disc brakes for all-weather confidence. Perfect for Davao city rides, markets, and casual coastal cruises.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'Alpha Silver Aluminum'},
+      {icon:'🔧',label:'Fork',val:'Chromoly Steel'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Alivio 1x9'},
+      {icon:'🛑',label:'Brakes',val:'Shimano Mechanical Disc'},
+      {icon:'🔩',label:'Wheels',val:'700c x 35c'},
+      {icon:'⚖️',label:'Weight',val:'10.2 kg'},
+    ],
+    features:['Disc Brakes','Internal Cable Routing','Rack &amp; Fender Mounts','City-tuned Gearing','Flat Bar','Ergon Grips'],
+    colors:['#4a7c59','#1a1a1a'],
+  },
+  {
+    id:10,name:'Sirrus 4.0',brand:'Specialized',type:'hybrid',emoji:'🚲',
+    priceHr:110,priceDay:680,available:true,
+    desc:'The Specialized Sirrus 4.0 is purpose-built for fitness riding. Its carbon fork, lightweight alloy frame, and performance components deliver a genuinely fast experience on any paved or light-gravel surface.',
+    specs:[
+      {icon:'⚙️',label:'Frame',val:'A1 Premium Aluminum'},
+      {icon:'🔧',label:'Fork',val:'FACT Carbon'},
+      {icon:'⛓',label:'Drivetrain',val:'Shimano Tiagra 2x10'},
+      {icon:'🛑',label:'Brakes',val:'TRP Spyke Disc'},
+      {icon:'🔩',label:'Wheels',val:'700c x 32c'},
+      {icon:'⚖️',label:'Weight',val:'9.4 kg'},
+    ],
+    features:['FACT Carbon Fork','Fitness Geometry','Shimano Tiagra','Body Geometry Saddle','Fender Mounts','Quick-release Wheels'],
+    colors:['#6aad7e','#b8a98e'],
+  },
+];
+
+/* ════════════════════════════════════
+   BOOKINGS (demo)
+════════════════════════════════════ */
+const BOOKINGS={
+  'PBK-2025-001':{rider:'Alexistamol Bastatas',bike:'Trek Marlin 7',phone:'+63 912 000 0001',email:'alek@email.com',dest:'Eden Nature Park',start:Date.now()-3600000,end:Date.now()+7200000,lat:7.080,lng:125.612,status:'active'},
+  'PBK-2025-002':{rider:'Biolexist Tamaki',bike:'Giant Roam E+ 2',phone:'+63 912 000 0002',email:'bio@email.com',dest:'Samal Island',start:Date.now()-1800000,end:Date.now()+5400000,lat:7.063,lng:125.601,status:'active'},
+  'PBK-2025-003':{rider:'Carlos Reyes',bike:'Cannondale CAAD13',phone:'+63 912 000 0003',email:'carlos@email.com',dest:'Malagos Garden',start:Date.now()-7200000,end:Date.now()-600000,lat:7.075,lng:125.630,status:'overdue'},
+  'PBK-2025-004':{rider:'Maria Santos',bike:'Specialized Sirrus X 4.0',phone:'+63 912 000 0004',email:'maria@email.com',dest:'Philippine Eagle Center',start:Date.now()+3600000,end:Date.now()+86400000,lat:SHOP_LAT,lng:SHOP_LNG,status:'pending'},
+};
+
+/* ════════════════════════════════════
+   STATE
+════════════════════════════════════ */
+let maps={},markers={},dirRend=null,placeSvc=null;
+let acTimer=null,trackInt=null,admTrackInt=null;
+let selDest=null,lastRef=null,fData={};
+let curBike=null,galIdx=0;
+
+/* ════════════════════════════════════
+   INIT
+════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  initCursor(); initHeader(); initMarquee();
+  renderFleet('all'); initFilters();
+  populateSelect(); setMinDates(); initScrollFade();
+  loadMaps();
+  buildWeekChart(); buildMonthChart(); buildAdmFleet();
+  renderRentalsTable('ovActiveTable');
+  renderRentalsTable('rentalsTable');
+  renderAllBookings();
+  buildActivity();
+  buildUtil();
+  startClock();
+});
+
+/* ── CLOCK ── */
+function startClock(){
+  const el=document.getElementById('admClock');
+  setInterval(()=>{el.textContent=new Date().toLocaleTimeString('en-PH');},1000);
+}
+
+/* ── MARQUEE ── */
+function initMarquee(){
+  const items=['Mountain Bikes','Road Bikes','Electric Bikes','Hybrid Bikes','City Bikes','Safety Helmets Included','24/7 Support','Starting ₱80/hr','Davao City'];
+  let html='';
+  for(let i=0;i<4;i++) items.forEach(it=>{html+=`<span class="marquee-item">${it}<span class="marquee-sep">✦</span></span>`;});
+  document.getElementById('marqueeInner').innerHTML=html;
+}
+
+/* ════════════════════════════════════
+   FLEET RENDER
+════════════════════════════════════ */
+function renderFleet(filter){
+  const grid=document.getElementById('fleetGrid'); grid.innerHTML='';
+  const list=filter==='all'?BIKES:BIKES.filter(b=>b.type===filter);
+  list.forEach((b,i)=>{
+    const card=document.createElement('div');
+    card.className='bike-card';
+    card.style.animationDelay=(i*.06)+'s';
+    card.innerHTML=`
+      <div class="card-vis" onclick="openBikeModal(${b.id})">
+        <div class="card-vis-bg">${b.emoji}</div>
+        <div class="bike-svg-wrap">${mkBikeSvg(b.colors[0],b.colors[1],'side')}</div>
+        <div class="card-tag tag-${b.type}">${b.type}</div>
+        <div class="card-avail ${b.available?'yes':'no'}" title="${b.available?'Available':'Rented'}"></div>
+        <div class="card-hover-cta"><span>View Details</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${b.name}</div>
+        <div class="card-brand">${b.brand}</div>
+        <div class="card-spec-row">
+          <span class="cspec"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${b.priceHr}/hr</span>
+          <span class="cspec"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${b.available?'Available':'Rented'}</span>
+        </div>
+        <div class="card-foot">
+          <div class="card-price">₱${b.priceHr}<sub>/hr</sub></div>
+          <div class="card-btns">
+            <button class="cbtn" onclick="openBikeModal(${b.id})">Details</button>
+            <button class="cbtn primary" onclick="bookBike(${b.id})">Book</button>
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+function initFilters(){
+  document.querySelectorAll('.flt-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.flt-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); renderFleet(btn.dataset.f);
+    });
+  });
+}
+function bookBike(id){
+  scrollTo('book');
+  setTimeout(()=>{document.getElementById('bikeSelect').value=id;calcPrice();},600);
+}
+function populateSelect(){
+  const sel=document.getElementById('bikeSelect');
+  BIKES.forEach(b=>{
+    const o=document.createElement('option');
+    o.value=b.id;
+    o.textContent=`${b.brand} ${b.name} — ₱${b.priceHr}/hr${b.available?'':' (Rented)'}`;
+    sel.appendChild(o);
+  });
+}
+
+/* ════════════════════════════════════
+   BIKE DETAIL MODAL
+════════════════════════════════════ */
+function openBikeModal(id){
+  const b=BIKES.find(x=>x.id===id); if(!b)return;
+  curBike=b; galIdx=0;
+  // Build gallery slides — 4 different SVG "views"
+  const views=['side','detail','angle','spec'];
+  const viewNames=['Side View','Frame Detail','3/4 View','Spec Sheet'];
+  const main=document.getElementById('bgMain');
+  main.innerHTML='';
+  views.forEach((v,i)=>{
+    const slide=document.createElement('div');
+    slide.className='gallery-slide'+(i===0?' active':'');
+    slide.innerHTML=`<div class="gallery-slide-bg">${b.emoji}</div>${mkBikeSvg(b.colors[0],b.colors[1],v)}`;
+    main.appendChild(slide);
+  });
+  // Thumbs
+  const thumbs=document.getElementById('bgThumbs');
+  thumbs.innerHTML=views.map((v,i)=>`<div class="gthumb${i===0?' active':''}" onclick="setGalIdx(${i})">${viewNames[i].split(' ')[0].charAt(0)}</div>`).join('');
+  // Info
+  document.getElementById('bdAvail').className=`avail-pill ${b.available?'ap-yes':'ap-no'}`;
+  document.getElementById('bdAvail').innerHTML=b.available?'<span style="width:5px;height:5px;border-radius:50%;background:var(--moss);display:inline-block;margin-right:5px;"></span>Available Now':'<span style="width:5px;height:5px;border-radius:50%;background:var(--rust);display:inline-block;margin-right:5px;"></span>Currently Rented';
+  document.getElementById('bdName').textContent=b.name;
+  document.getElementById('bdBrand').textContent=b.brand+' · '+b.type.charAt(0).toUpperCase()+b.type.slice(1);
+  document.getElementById('bdPriceHr').textContent='₱'+b.priceHr+' /hr';
+  document.getElementById('bdPriceDay').textContent='₱'+b.priceDay+' / full day';
+  document.getElementById('bdDesc').textContent=b.desc;
+  document.getElementById('bdSpecs').innerHTML=b.specs.map(s=>`
+    <div class="spec-box">
+      <div class="sb-icon">${s.icon}</div>
+      <div class="sb-lbl">${s.label}</div>
+      <div class="sb-val">${s.val}</div>
+    </div>`).join('');
+  document.getElementById('bdFeats').innerHTML=b.features.map(f=>`<span class="feat-tag">${f}</span>`).join('');
+  document.getElementById('bikeOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function setGalIdx(i){
+  galIdx=i;
+  document.querySelectorAll('.gallery-slide').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  document.querySelectorAll('.gthumb').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+}
+function galleryNav(dir){
+  const slides=document.querySelectorAll('.gallery-slide');
+  galIdx=(galIdx+dir+slides.length)%slides.length;
+  setGalIdx(galIdx);
+}
+function closeBikeModal(){
+  document.getElementById('bikeOv').classList.remove('open');
+  document.body.style.overflow='';
+}
+function bookFromModal(){
+  closeBikeModal();
+  if(curBike){
+    scrollTo('book');
+    setTimeout(()=>{document.getElementById('bikeSelect').value=curBike.id;calcPrice();},700);
+  }
+}
+document.getElementById('bikeOv').addEventListener('click',e=>{if(e.target===e.currentTarget)closeBikeModal();});
+
+/* ════════════════════════════════════
+   MAP
+════════════════════════════════════ */
+function loadMaps(){
+  const link=document.createElement('link');
+  link.rel='stylesheet';link.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+  document.head.appendChild(link);
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s.onload=initLeaflet;
+  document.head.appendChild(s);
+}
+function initLeaflet(){
+  document.getElementById('mapPh').style.display='none';
+  maps.book=L.map('bookMap',{zoomControl:true,attributionControl:false});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(maps.book);
+  maps.book.setView([SHOP_LAT,SHOP_LNG],13);
+  L.marker([SHOP_LAT,SHOP_LNG],{icon:gIcon()}).addTo(maps.book).bindPopup(SHOP_NAME);
+  document.getElementById('trackMapPh').style.display='none';
+  maps.track=L.map('trackMap',{zoomControl:true,attributionControl:false});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(maps.track);
+  maps.track.setView([SHOP_LAT,SHOP_LNG],13);
+  maps.ok=true;
+}
+function gIcon(){return L.divIcon({html:'<div style="width:13px;height:13px;background:#4a7c59;border:2px solid #fff;border-radius:50%;box-shadow:0 0 8px #4a7c59"></div>',iconSize:[13,13],iconAnchor:[6,6],className:''});}
+function oIcon(){return L.divIcon({html:'<div style="width:15px;height:15px;background:#c4522a;border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px #c4522a"></div>',iconSize:[15,15],iconAnchor:[7,7],className:''});}
+function bIcon(){return L.divIcon({html:'<div style="width:13px;height:13px;background:#2563eb;border:2px solid #fff;border-radius:50%;box-shadow:0 0 8px #2563eb"></div>',iconSize:[13,13],iconAnchor:[6,6],className:''});}
+
+/* ── AUTOCOMPLETE ── */
+window.onDestIn=function(){
+  const val=document.getElementById('dest').value.trim();
+  clearTimeout(acTimer);
+  if(val.length<3){closeAC();return;}
+  acTimer=setTimeout(()=>nomAC(val),380);
+};
+function nomAC(q){
+  fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q+' Philippines')+'&format=json&limit=5&countrycodes=ph')
+    .then(r=>r.json()).then(res=>{
+      if(!res.length){closeAC();return;}
+      showAC(res.map(r=>({name:r.display_name,lat:parseFloat(r.lat),lng:parseFloat(r.lon)})));
+    }).catch(()=>closeAC());
+}
+function showAC(items){
+  const l=document.getElementById('acList');l.innerHTML='';
+  items.slice(0,5).forEach(item=>{
+    const d=document.createElement('div');d.className='ac-item';
+    d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>${trim60(item.name)}</span>`;
+    d.onclick=()=>selDestFn(item);l.appendChild(d);
+  });l.classList.add('open');
+}
+function closeAC(){document.getElementById('acList').classList.remove('open');}
+function trim60(s){return s.length>62?s.slice(0,59)+'...':s;}
+function selDestFn(item){
+  document.getElementById('dest').value=trim60(item.name);
+  setVS2('dest',true);document.getElementById('sDest').textContent=trim60(item.name);closeAC();
+  selDest={lat:item.lat,lng:item.lng,name:item.name};
+  if(maps.ok)drawRoute(item.lat,item.lng,item.name);
+}
+function drawRoute(lat,lng,name){
+  document.getElementById('routeInfo').style.display='flex';
+  if(markers.destB)maps.book.removeLayer(markers.destB);
+  markers.destB=L.marker([lat,lng],{icon:bIcon()}).addTo(maps.book).bindPopup(name);
+  maps.book.fitBounds([[SHOP_LAT,SHOP_LNG],[lat,lng]],{padding:[24,24]});
+  fetch('https://router.project-osrm.org/route/v1/cycling/'+SHOP_LNG+','+SHOP_LAT+';'+lng+','+lat+'?overview=full&geometries=geojson')
+    .then(r=>r.json()).then(d=>{
+      if(d.code!=='Ok')return;
+      const r=d.routes[0];
+      document.getElementById('routeDist').textContent=(r.distance/1000).toFixed(1)+' km';
+      document.getElementById('routeTime').textContent=Math.round(r.duration/60)+' min cycling';
+      if(markers.routeB)maps.book.removeLayer(markers.routeB);
+      markers.routeB=L.geoJSON(r.geometry,{style:{color:'#4a7c59',weight:4,opacity:.8}}).addTo(maps.book);
+    });
+}
+
+/* ════════════════════════════════════
+   TRACKER
+════════════════════════════════════ */
+window.doTrack=function(){
+  const code=document.getElementById('trackCode').value.trim().toUpperCase();
+  const err=document.getElementById('err-track');err.textContent='';
+  if(!code){err.textContent='Enter a booking reference.';return;}
+  if(!BOOKINGS[code]){err.textContent='Not found. Try: PBK-2025-001 or PBK-2025-002';return;}
+  stopTrack();
+  const bk=BOOKINGS[code];
+  document.getElementById('rip').style.display='block';
+  document.getElementById('trackLeg').style.display='flex';
+  document.getElementById('ripRider').textContent=bk.rider;
+  document.getElementById('ripBike').textContent=bk.bike;
+  document.getElementById('ripStart').textContent=fmtDT(bk.start);
+  document.getElementById('ripEnd').textContent=fmtDT(bk.end);
+  if(maps.ok){
+    if(markers.tP)maps.track.removeLayer(markers.tP);
+    if(markers.tM)maps.track.removeLayer(markers.tM);
+    markers.tP=L.marker([SHOP_LAT,SHOP_LNG],{icon:gIcon()}).addTo(maps.track).bindPopup(SHOP_NAME);
+    markers.tM=L.marker([bk.lat,bk.lng],{icon:oIcon()}).addTo(maps.track).bindPopup(bk.bike);
+    maps.track.setView([bk.lat,bk.lng],14);
+  }
+  tickTrack(bk);
+  trackInt=setInterval(()=>tickTrack(bk),2000);
+};
+function tickTrack(bk){
+  bk.lat+=(Math.random()-.5)*.001;bk.lng+=(Math.random()-.5)*.001;
+  const spd=(Math.random()*25+4).toFixed(1);
+  const left=bk.end-Date.now();
+  document.getElementById('ripSpeed').textContent=spd+' km/h';
+  document.getElementById('ripUpdate').textContent=new Date().toLocaleTimeString('en-PH');
+  document.getElementById('ripLeft').textContent=left>0?fmtDur(left):'OVERDUE';
+  if(maps.ok&&markers.tM)markers.tM.setLatLng([bk.lat,bk.lng]);
+}
+window.stopTrack=function(){
+  clearInterval(trackInt);trackInt=null;
+  document.getElementById('rip').style.display='none';
+  document.getElementById('trackLeg').style.display='none';
+  if(maps.ok){
+    if(markers.tP){maps.track.removeLayer(markers.tP);markers.tP=null;}
+    if(markers.tM){maps.track.removeLayer(markers.tM);markers.tM=null;}
+  }
+};
+
+/* ════════════════════════════════════
+   DATES & PRICING
+════════════════════════════════════ */
+function setMinDates(){
+  const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+  const iso=now.toISOString().slice(0,16);
+  document.getElementById('startDt').min=iso;document.getElementById('endDt').min=iso;
+}
+window.onDtChange=function(){
+  const sEl=document.getElementById('startDt'),eEl=document.getElementById('endDt');
+  if(!sEl.value)return;
+  eEl.min=sEl.value;
+  if(sEl.value&&eEl.value){
+    const start=new Date(sEl.value),minE=new Date(start.getTime()+MIN_HOURS*3600000),end=new Date(eEl.value);
+    if(end<minE){
+      const adj=new Date(minE.getTime()-minE.getTimezoneOffset()*60000).toISOString().slice(0,16);
+      eEl.value=adj;document.getElementById('minWarn').style.display='flex';
+    } else document.getElementById('minWarn').style.display='none';
+  }
+  calcPrice();
+};
+window.calcPrice=function(){
+  const bid=parseInt(document.getElementById('bikeSelect').value);
+  const sv=document.getElementById('startDt').value,ev=document.getElementById('endDt').value;
+  const bike=BIKES.find(b=>b.id===bid);
+  let durTxt='--',durH=0,cost=0,rateT='Select a bike';
+  if(sv&&ev){
+    const ms=new Date(ev)-new Date(sv);
+    if(ms>0){
+      durH=ms/3600000;durTxt=mkDurTxt(ms);
+      document.getElementById('durDisp').style.display='flex';
+      document.getElementById('durDispTxt').textContent='Duration: '+durTxt;
+      document.getElementById('durBadge').style.display='flex';
+      document.getElementById('durText').textContent=durTxt;
+    }
+  }
+  if(bike){
+    rateT='₱'+bike.priceHr+'/hr  |  ₱'+bike.priceDay+'/day';
+    if(durH>0){
+      if(durH>=8){const d=Math.floor(durH/8),h=Math.ceil(durH%8);cost=d*bike.priceDay+(h>0?h*bike.priceHr:0);}
+      else{cost=Math.max(1,Math.ceil(durH))*bike.priceHr;}
+    }
+  }
+  document.getElementById('priceRate').textContent=rateT;
+  document.getElementById('priceDur').textContent=durTxt;
+  document.getElementById('priceTotal').textContent=cost>0?'₱'+cost.toLocaleString():'--';
+  const fn=document.getElementById('firstName').value.trim(),ln=document.getElementById('lastName').value.trim();
+  if(fn||ln)document.getElementById('sName').textContent=(fn+' '+ln).trim();
+  if(bike)document.getElementById('sBike').textContent=bike.brand+' '+bike.name;
+  document.getElementById('sFrom').textContent=sv?fmtDT(new Date(sv)):'--';
+  document.getElementById('sTo').textContent=ev?fmtDT(new Date(ev)):'--';
+  document.getElementById('sDur').textContent=durTxt;
+  document.getElementById('sTotal').textContent=cost>0?'₱'+cost.toLocaleString():'--';
+  return cost;
+};
+function mkDurTxt(ms){
+  const t=Math.ceil(ms/60000),d=Math.floor(t/1440),h=Math.floor((t%1440)/60),m=t%60;
+  const p=[];if(d)p.push(d+'d');if(h)p.push(h+'h');if(m&&!d)p.push(m+'m');
+  return p.join(' ')||'0m';
+}
+function fmtDur(ms){const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);return h+'h '+m+'m';}
+function fmtDT(d){if(typeof d==='number')d=new Date(d);return d.toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+
+/* ════════════════════════════════════
+   VALIDATION
+════════════════════════════════════ */
+const VALS={
+  firstName:v=>{if(!v)return'Required.';if(!/^[A-Za-z\u00C0-\u024F\s'-]+$/.test(v))return'Letters only.';if(v.length<2)return'Min 2 chars.';return'';},
+  lastName:v=>{if(!v)return'Required.';if(!/^[A-Za-z\u00C0-\u024F\s'-]+$/.test(v))return'Letters only.';if(v.length<2)return'Min 2 chars.';return'';},
+  phone:v=>{if(!v)return'Required.';if(!/^9\d{9}$/.test(v))return'Format: 9XXXXXXXXX';return'';},
+  email:v=>{if(!v)return'Required.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return'Invalid email.';return'';},
+};
+window.lv=function(f){
+  const el=document.getElementById(f);if(!el||!VALS[f])return;
+  const v=el.value.trim(),e=VALS[f](v);
+  document.getElementById('err-'+f).textContent=v?e:'';
+  if(!v){el.classList.remove('valid','invalid');setVS2(f,null);return;}
+  if(e){el.classList.add('invalid');el.classList.remove('valid');setVS2(f,false);}
+  else{el.classList.add('valid');el.classList.remove('invalid');setVS2(f,true);}
+};
+function setVS2(f,ok){
+  const el=document.getElementById('vs-'+f);if(!el)return;
+  if(ok===null){el.textContent='';el.className='vs';}
+  else if(ok){el.textContent='✓';el.className='vs ok';}
+  else{el.textContent='✕';el.className='vs err';}
+}
+function vStep(step){
+  let ok=true;
+  const fail=(id,msg)=>{document.getElementById('err-'+id).textContent=msg;const el=document.getElementById(id);if(el){el.classList.add('invalid');el.classList.remove('valid');}ok=false;};
+  const clr=id=>{document.getElementById('err-'+id).textContent='';const el=document.getElementById(id);if(el)el.classList.remove('invalid');};
+  if(step===1){
+    ['firstName','lastName','phone','email'].forEach(clr);
+    const fn=document.getElementById('firstName').value.trim(),ln=document.getElementById('lastName').value.trim();
+    const ph=document.getElementById('phone').value.trim(),em=document.getElementById('email').value.trim();
+    const e1=VALS.firstName(fn);if(e1)fail('firstName',e1);
+    const e2=VALS.lastName(ln);if(e2)fail('lastName',e2);
+    const e3=VALS.phone(ph);if(e3)fail('phone',e3);
+    const e4=VALS.email(em);if(e4)fail('email',e4);
+  }
+  if(step===2){
+    ['bike','startDt','endDt'].forEach(clr);
+    const bk=document.getElementById('bikeSelect').value;
+    const sv=document.getElementById('startDt').value,ev=document.getElementById('endDt').value;
+    if(!bk)fail('bike','Select a bicycle.');
+    if(!sv)fail('startDt','Required.');
+    if(!ev)fail('endDt','Required.');
+    if(sv&&ev&&(new Date(ev)-new Date(sv))/3600000<MIN_HOURS)fail('endDt','Minimum 1 hour.');
+  }
+  return ok;
+}
+
+/* ════════════════════════════════════
+   FORM STEPS
+════════════════════════════════════ */
+window.ns=function(cur){
+  if(!vStep(cur))return;
+  if(cur===1){
+    fData.fn=document.getElementById('firstName').value.trim();
+    fData.ln=document.getElementById('lastName').value.trim();
+    fData.ph='+63'+document.getElementById('phone').value.trim();
+    fData.em=document.getElementById('email').value.trim();
+    document.getElementById('sName').textContent=fData.fn+' '+fData.ln;
+  }
+  if(cur===2)calcPrice();
+  document.getElementById('fs'+cur).classList.remove('active');
+  document.getElementById('fs'+(cur+1)).classList.add('active');
+  document.getElementById('fs'+(cur+1)).scrollIntoView({behavior:'smooth',block:'start'});
+};
+window.ps=function(cur){
+  document.getElementById('fs'+cur).classList.remove('active');
+  document.getElementById('fs'+(cur-1)).classList.add('active');
+};
+
+/* ════════════════════════════════════
+   SUBMIT
+════════════════════════════════════ */
+document.getElementById('rentForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const dest=document.getElementById('dest').value.trim();
+  if(!dest){document.getElementById('err-dest').textContent='Enter a destination.';document.getElementById('dest').classList.add('invalid');return;}
+  const btn=document.getElementById('subBtn'),sp=document.getElementById('subTxt');
+  btn.disabled=true;sp.textContent='Submitting...';
+  setTimeout(()=>{
+    btn.disabled=false;sp.textContent='Submit Inquiry';
+    const ref='PBK-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*999)+5).padStart(3,'0');
+    lastRef=ref;
+    const bid=parseInt(document.getElementById('bikeSelect').value);
+    const bike=BIKES.find(b=>b.id===bid);
+    const sv=document.getElementById('startDt').value,ev=document.getElementById('endDt').value;
+    const total=calcPrice();
+    BOOKINGS[ref]={
+      rider:fData.fn+' '+fData.ln,bike:bike?bike.brand+' '+bike.name:'--',
+      phone:fData.ph,email:fData.em,dest:dest,
+      start:sv?new Date(sv).getTime():Date.now(),
+      end:ev?new Date(ev).getTime():Date.now()+3600000,
+      lat:SHOP_LAT+(Math.random()-.5)*.02,lng:SHOP_LNG+(Math.random()-.5)*.02,
+      status:'pending'
+    };
+    document.getElementById('succRef').textContent=ref;
+    document.getElementById('succMsg').textContent='Hey '+fData.fn+'! We\'ll call '+fData.ph+' within the hour to confirm.';
+    document.getElementById('succDets').innerHTML=
+      '<strong>Name:</strong> '+fData.fn+' '+fData.ln+'<br>'+
+      '<strong>Phone:</strong> '+fData.ph+'<br>'+
+      '<strong>Bike:</strong> '+(bike?bike.brand+' '+bike.name:'--')+'<br>'+
+      '<strong>From:</strong> '+(sv?fmtDT(new Date(sv)):'--')+'<br>'+
+      '<strong>To:</strong> '+(ev?fmtDT(new Date(ev)):'--')+'<br>'+
+      '<strong>Destination:</strong> '+dest+'<br>'+
+      '<strong>Total:</strong> ₱'+(total||0).toLocaleString();
+    document.getElementById('succModal').classList.add('open');
+    renderRentalsTable('ovActiveTable');
+    renderRentalsTable('rentalsTable');
+    renderAllBookings();
+  },1500);
+});
+window.closeSucc=function(){
+  document.getElementById('succModal').classList.remove('open');
+  document.getElementById('rentForm').reset();
+  document.querySelectorAll('.fstep').forEach(s=>s.classList.remove('active'));
+  document.getElementById('fs1').classList.add('active');
+  ['durDisp','durBadge','routeInfo','minWarn'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  document.getElementById('priceRate').textContent='Select a bike';
+  document.getElementById('priceDur').textContent='--';
+  document.getElementById('priceTotal').textContent='--';
+  selDest=null;window.scrollTo({top:0,behavior:'smooth'});
+};
+window.goTrack=function(){
+  closeSucc();if(lastRef)document.getElementById('trackCode').value=lastRef;
+  setTimeout(()=>document.getElementById('track').scrollIntoView({behavior:'smooth'}),350);
+};
+document.getElementById('succModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSucc();});
+
+/* ════════════════════════════════════
+   ADMIN
+════════════════════════════════════ */
+window.showLogin=()=>{document.getElementById('adminLogin').classList.add('vis');document.getElementById('adminUser').focus();};
+window.hideLogin=()=>{document.getElementById('adminLogin').classList.remove('vis');document.getElementById('loginErr').classList.remove('show');};
+window.doLogin=function(){
+  const u=document.getElementById('adminUser').value.trim();
+  const p=document.getElementById('adminPass').value;
+  if(u==='admin'&&p==='pedal2025'){
+    document.getElementById('adminLogin').classList.remove('vis');
+    document.getElementById('adminDash').classList.add('vis');
+    document.getElementById('mainSite').style.display='none';
+  } else {
+    document.getElementById('loginErr').classList.add('show');
+    document.getElementById('adminPass').value='';
+  }
+};
+window.doLogout=function(){
+  document.getElementById('adminDash').classList.remove('vis');
+  document.getElementById('mainSite').style.display='';
+  admStopTrack();
+};
+window.showPanel=function(name,el){
+  document.querySelectorAll('.adm-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.adm-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  el.classList.add('active');
+  const titles={overview:'Overview',rentals:'Active Rentals',fleet:'Fleet Status',bookings:'All Bookings',revenue:'Revenue',tracker:'Live Tracker'};
+  document.getElementById('admTitle').textContent=titles[name]||name;
+};
+function renderRentalsTable(targetId){
+  const active=Object.entries(BOOKINGS).filter(([,v])=>v.status==='active'||v.status==='overdue'||v.status==='pending');
+  const html=`<div class="tbl-wrap"><table class="adm-tbl">
+    <thead><tr><th>Reference</th><th>Rider</th><th>Bike</th><th>Destination</th><th>Returns</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${active.map(([ref,b])=>`
+      <tr>
+        <td style="font-family:var(--font-m);font-size:.72rem;color:var(--moss-light)">${ref}</td>
+        <td style="color:var(--chalk)">${b.rider}</td>
+        <td>${b.bike}</td>
+        <td>${b.dest||'--'}</td>
+        <td style="font-family:var(--font-m);font-size:.72rem">${fmtDT(b.end)}</td>
+        <td><span class="pill ${b.status==='active'?'pill-active':b.status==='overdue'?'pill-overdue':'pill-pending'}">${b.status.toUpperCase()}</span></td>
+        <td><button class="tact" onclick="admQuickTrackSwitch('${ref}')">Track</button></td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  const el=document.getElementById(targetId);if(el)el.innerHTML=html;
+}
+function renderAllBookings(){
+  const html=`<div class="tbl-wrap"><table class="adm-tbl">
+    <thead><tr><th>Reference</th><th>Rider</th><th>Phone</th><th>Bike</th><th>Destination</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+    <tbody>${Object.entries(BOOKINGS).map(([ref,b])=>`
+      <tr>
+        <td style="font-family:var(--font-m);font-size:.72rem;color:var(--moss-light)">${ref}</td>
+        <td style="color:var(--chalk)">${b.rider}</td>
+        <td style="font-family:var(--font-m);font-size:.68rem">${b.phone||'--'}</td>
+        <td>${b.bike}</td>
+        <td>${b.dest||'--'}</td>
+        <td style="font-family:var(--font-m);font-size:.68rem">${fmtDT(b.start)}</td>
+        <td style="font-family:var(--font-m);font-size:.68rem">${fmtDT(b.end)}</td>
+        <td><span class="pill ${b.status==='active'?'pill-active':b.status==='overdue'?'pill-overdue':b.status==='pending'?'pill-pending':'pill-done'}">${b.status.toUpperCase()}</span></td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  const el=document.getElementById('allBookingsTable');if(el)el.innerHTML=html;
+}
+function buildAdmFleet(){
+  const rented=['Giant Roam E+ 2','Cannondale CAAD13','Giant Fastroad E+ EX'];
+  const el=document.getElementById('admFleetGrid');if(!el)return;
+  el.innerHTML=BIKES.map(b=>{
+    const out=rented.includes(b.brand+' '+b.name)||!b.available;
+    return`<div class="afc">
+      <div class="afc-top">
+        ${mkBikeSvg(b.colors[0],b.colors[1],'side').replace('width="100%"','width="80%" style="max-height:110px"')}
+        <div class="afc-pill"><span class="pill ${out?'pill-overdue':'pill-active'}">${out?'RENTED':'AVAIL'}</span></div>
+      </div>
+      <div class="afc-body">
+        <div class="afc-name">${b.name}</div>
+        <div class="afc-brand">${b.brand} · ${b.type}</div>
+        <div class="afc-row"><span>Hourly</span><span>₱${b.priceHr}</span></div>
+        <div class="afc-row"><span>Daily</span><span>₱${b.priceDay}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function buildWeekChart(){
+  const data=[{l:'Mon',v:5},{l:'Tue',v:8},{l:'Wed',v:6},{l:'Thu',v:11},{l:'Fri',v:14},{l:'Sat',v:18},{l:'Sun',v:12}];
+  const max=Math.max(...data.map(d=>d.v));
+  const el=document.getElementById('weekChart');if(!el)return;
+  el.innerHTML=data.map(d=>`
+    <div class="bar-col">
+      <span class="bar-val-lbl">${d.v}</span>
+      <div class="bar-fill${d.v===max?' hi':''}" style="height:${(d.v/max)*100}%"></div>
+      <span class="bar-lbl">${d.l}</span>
+    </div>`).join('');
+}
+function buildMonthChart(){
+  const data=[{l:'Jan',v:22},{l:'Feb',v:18},{l:'Mar',v:31},{l:'Apr',v:28},{l:'May',v:35},{l:'Jun',v:42},{l:'Jul',v:38}];
+  const max=Math.max(...data.map(d=>d.v));
+  const el=document.getElementById('monthChart');if(!el)return;
+  el.innerHTML=data.map(d=>`
+    <div class="bar-col">
+      <span class="bar-val-lbl">${d.v}</span>
+      <div class="bar-fill" style="height:${(d.v/max)*100}%"></div>
+      <span class="bar-lbl">${d.l}</span>
+    </div>`).join('');
+}
+function buildActivity(){
+  const activities=[
+    {dot:'var(--moss-light)',text:'PBK-2025-001 — Alexistamol Bastatas started rental. Trek Marlin 7.',time:'2 hrs ago'},
+    {dot:'var(--moss-light)',text:'PBK-2025-002 — Biolexist Tamaki picked up Giant Roam E+.',time:'1 hr ago'},
+    {dot:'#fbbf24',text:'PBK-2025-004 — New booking received. Specialized Sirrus X 4.0.',time:'45 min ago'},
+    {dot:'var(--rust)',text:'PBK-2025-003 — OVERDUE. Carlos Reyes, Cannondale CAAD13.',time:'10 min ago'},
+    {dot:'var(--moss-light)',text:'New customer registered: Maria Santos (maria@email.com)',time:'Just now'},
+  ];
+  const el=document.getElementById('actFeed');if(!el)return;
+  el.innerHTML=activities.map(a=>`
+    <div class="af-item">
+      <div class="af-dot" style="background:${a.dot}"></div>
+      <div class="af-content"><div class="af-text">${a.text}</div><div class="af-time">${a.time}</div></div>
+    </div>`).join('');
+}
+function buildUtil(){
+  const bikes=[
+    {name:'Trek Marlin 7',pct:84},
+    {name:'Giant Roam E+ 2',pct:76},
+    {name:'Specialized Sirrus X',pct:62},
+    {name:'Cannondale CAAD13',pct:55},
+    {name:'Trek FX 3 Disc',pct:48},
+  ];
+  const el=document.getElementById('utilBars');if(!el)return;
+  el.innerHTML=bikes.map(b=>`
+    <div class="prog-item">
+      <div class="prog-head"><span>${b.name}</span><span>${b.pct}%</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${b.pct}%"></div></div>
+    </div>`).join('');
+}
+
+/* ── ADMIN TRACKER ── */
+window.admQuick=code=>{document.getElementById('admTrackCode').value=code;};
+window.admQuickTrackSwitch=function(code){
+  document.querySelectorAll('.adm-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.adm-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-tracker').classList.add('active');
+  document.querySelectorAll('.adm-nav-item')[5].classList.add('active');
+  document.getElementById('admTitle').textContent='Live Tracker';
+  document.getElementById('admTrackCode').value=code;
+  setTimeout(admTrack,200);
+};
+window.admTrack=function(){
+  const code=document.getElementById('admTrackCode').value.trim().toUpperCase();
+  const err=document.getElementById('admTrackErr');err.textContent='';
+  if(!code){err.textContent='Enter a reference.';return;}
+  if(!BOOKINGS[code]){err.textContent='Not found.';return;}
+  admStopTrack();
+  const bk=BOOKINGS[code];
+  document.getElementById('admRip').style.display='block';
+  document.getElementById('admTLeg').style.display='flex';
+  document.getElementById('aRipRider').textContent=bk.rider;
+  document.getElementById('aRipBike').textContent=bk.bike;
+  document.getElementById('aRipStart').textContent=fmtDT(bk.start);
+  document.getElementById('aRipEnd').textContent=fmtDT(bk.end);
+  if(maps.ok){
+    if(!maps.admTrack){
+      document.getElementById('admTMapPh').style.display='none';
+      maps.admTrack=L.map('admTMap',{zoomControl:true,attributionControl:false});
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(maps.admTrack);
+    }
+    if(markers.atP)maps.admTrack.removeLayer(markers.atP);
+    if(markers.atM)maps.admTrack.removeLayer(markers.atM);
+    markers.atP=L.marker([SHOP_LAT,SHOP_LNG],{icon:gIcon()}).addTo(maps.admTrack).bindPopup(SHOP_NAME);
+    markers.atM=L.marker([bk.lat,bk.lng],{icon:oIcon()}).addTo(maps.admTrack).bindPopup(bk.bike);
+    maps.admTrack.setView([bk.lat,bk.lng],14);
+  }
+  admTickTrack(bk);
+  admTrackInt=setInterval(()=>admTickTrack(bk),2000);
+};
+function admTickTrack(bk){
+  bk.lat+=(Math.random()-.5)*.001;bk.lng+=(Math.random()-.5)*.001;
+  const spd=(Math.random()*28+3).toFixed(1);
+  const left=bk.end-Date.now();
+  document.getElementById('aRipSpeed').textContent=spd+' km/h';
+  document.getElementById('aRipUpdate').textContent=new Date().toLocaleTimeString('en-PH');
+  document.getElementById('aRipLeft').textContent=left>0?fmtDur(left):'OVERDUE';
+  if(maps.admTrack&&markers.atM)markers.atM.setLatLng([bk.lat,bk.lng]);
+}
+window.admStopTrack=function(){
+  clearInterval(admTrackInt);admTrackInt=null;
+  document.getElementById('admRip').style.display='none';
+  document.getElementById('admTLeg').style.display='none';
+};
+
+/* ════════════════════════════════════
+   CURSOR
+════════════════════════════════════ */
+function initCursor(){
+  const c=document.getElementById('cur'),r=document.getElementById('curRing');
+  let tx=0,ty=0;
+  document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';});
+  (function loop(){const rect=c.getBoundingClientRect();tx+=(rect.left-tx)*.14;ty+=(rect.top-ty)*.14;r.style.left=tx+'px';r.style.top=ty+'px';requestAnimationFrame(loop);})();
+  document.addEventListener('mouseleave',()=>{c.style.opacity='0';r.style.opacity='0';});
+  document.addEventListener('mouseenter',()=>{c.style.opacity='1';r.style.opacity='1';});
+}
+
+/* ════════════════════════════════════
+   HEADER / MISC
+════════════════════════════════════ */
+function initHeader(){
+  const hdr=document.getElementById('hdr');
+  window.addEventListener('scroll',()=>{hdr.style.background=window.scrollY>50?'rgba(26,26,26,.98)':'var(--ink)';},{passive:true});
+  document.getElementById('ham').addEventListener('click',()=>{
+    document.getElementById('ham').classList.toggle('open');
+    document.getElementById('mobNav').classList.toggle('open');
+  });
+}
+window.closeMob=()=>{document.getElementById('ham').classList.remove('open');document.getElementById('mobNav').classList.remove('open');};
+window.scrollTo=function(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});};
+function initScrollFade(){
+  const s=document.createElement('style');
+  s.textContent='.how-step,.ccard{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}.how-step.vis,.ccard.vis{opacity:1!important;transform:translateY(0)!important}';
+  document.head.appendChild(s);
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+  document.querySelectorAll('.how-step,.ccard').forEach(el=>obs.observe(el));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeBikeModal();
+    closeSucc();
+    if(document.getElementById('adminLogin').classList.contains('vis'))hideLogin();
+  }
+});
+</script>
+</body>
+</html>
